@@ -143,6 +143,18 @@ De esta manera, podremos subir y conectar el proyecto al repositorio remoto de G
 
 ---
 
+## Subir Commits y Traer Código del Repositorio
+
+Para subir commits, primero se debe pasar por el *stage area* para verificar qué cambios se quieren implementar al repositorio. Para añadir archivos al *staging area*, se utilizan los comandos `git add` o `git stage` (Cualquiera de los 2 funciona, tienen el mismo propósito). Dependiendo de qué agreguemos, puede realizar diferentes acciones:
+
+- `git add .` -> Agregará **todos los cambios** y **todos los archivos**.
+- `git add *.formato` -> Agregará **todos los archivos** que cuenten con el **formato deseado** (*.py, *.js, etc).
+- `git add nombre-archivo.formato` -> Agregará únicamente **el archivo mombrado en específico** (Puede ser un archivo de código, documentación, etc).
+
+A cualquiera de estas formas se le puede agregar el comando `-p` después de `git add` para abrir una interfaz que permitirá escoger y depurar los cambios que se quieren comentar (o hacer *"commit"*) de los archivos seleccionados, permitiendo mantener el orden y la organización de las modificaciones realizadas hasta el momento de hacer commit.
+
+---
+
 © 2026 Jerónimo Orozco Urrego | [Darkkthrax (GitHub)](https://github.com/darkkthrax)
 
 Este documento está licenciado bajo [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) — Puedes compartirlo libremente dando crédito, sin fines comerciales y sin modificarlo.
