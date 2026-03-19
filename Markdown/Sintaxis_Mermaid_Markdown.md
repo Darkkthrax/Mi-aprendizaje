@@ -239,7 +239,7 @@ title Uso de Lenguajes
 
 ### Journey (UX)
 
-Este tipo de diagramas permite crear un **diario de experiencia de usuario** en el que se puede graficar el nivel de gratificación (del 0 al 9) del usuario para cada una de las funciones y/o resultados que se presenten dentro de un programa. Pueden haber varios usuarios o sistemas interactuando en el diagrama. Sirve mucho para User Xperiences (UX), análisis y métricas
+Este tipo de diagramas permite crear un **diario de experiencia de usuario** en el que se puede graficar el nivel de gratificación (del 0 al 9) del usuario para cada una de las funciones y/o resultados que se presenten dentro de un programa. Pueden haber varios usuarios o sistemas interactuando en el diagrama. Sirve mucho para User Experiences (UX), análisis y métricas
 
 ```mermaid
 journey

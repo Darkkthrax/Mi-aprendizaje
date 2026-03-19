@@ -28,10 +28,10 @@ Dentro de un texto, se pueden aplicar **negrita** y _cursiva_ si se desea. Para 
 
 ### Cursiva
 
-Para agregar _cursiva_ a un texto, simplemente se coloca al inicio y al final de la palabra (o una sección de texto) 1 asterisco o guión bajo:
+Para agregar *cursiva* a un texto, simplemente se coloca al inicio y al final de la palabra (o una sección de texto) 1 asterisco o guión bajo:
 
-- Hola, esto es _cursiva_ (\*texto\*)
-- Hola, esto es otra _cursiva_ (\_texto\_)
+- Hola, esto es *cursiva* (\*texto\*)
+- Hola, esto es otra *cursiva* (\_texto\_)
 
 ### Negrita
 
@@ -44,19 +44,19 @@ Para agregar **negrita**, se agregan 2 asteriscos o guiones bajos al inicio y al
 
 Se pueden combinar **_ambas_** colocando 3 asteriscos o guiones bajos al inicio y al final de la palabra o sección de texto que se aplicará la negrita y la cursiva:
 
-- Esto es una **_combinación de formatos_** con asteriscos (\*\*\*texto\*\*\*)
-- Esto es una **_combinación de formatos_** con guiones bajos (\_\_\_texto\_\_\_)
+- Esto es una ***combinación de formatos*** con asteriscos (\*\*\*texto\*\*\*)
+- Esto es una ***combinación de formatos*** con guiones bajos (\_\_\_texto\_\_\_)
 
 ### Subíndices de texto
 
-Para crear un ~subíndice~, se coloca una **palabra** entre **1 vigulilla (~)** al inicio y al final. Solo admite 1 palabra, no se pueden colocar textos y tampoco puede combinarse.
+Para crear un ~subíndice~, se coloca una **palabra** entre **1 virgulilla (~)** al inicio y al final. Solo admite 1 palabra, no se pueden colocar textos y tampoco puede combinarse.
 
 - Este será mi ~subíndice~ (\~subíndice~)
 - Este será mi ~subíndice con texto~
 
 ### Tachar
 
-Para ~~tachar~~ texto, se utilizan **2 virgulillas (~~)** al inicio y al final del texto. Puede combinarse con *cursiva* y **negrita**.
+Para ~~tachar~~ texto, se utilizan **2 virgulillas (~~)** al inicio y al final del texto. Puede combinarse con _cursiva_ y **negrita**.
 
 - Este texto estará ~~tachado~~
 - ~~Este texto está tachado~~
@@ -65,7 +65,7 @@ Para ~~tachar~~ texto, se utilizan **2 virgulillas (~~)** al inicio y al final d
 
 ## Encabezados con subrayado
 
-Es una manera diferente de definir encabezados. Solamente existe de nivel 1 (utilzando al menos un **igual (=)** debajo del texto que será encabezado) o de nivel 2 (utilizando **guión (-) _debajo_** del texto que será encabezado):
+Es una manera diferente de definir encabezados. Solamente existe de nivel 1 (utilizando al menos un **igual (=)** debajo del texto que será encabezado) o de nivel 2 (utilizando **guión (-) _debajo_** del texto que será encabezado):
 
 Título 1
 \=
@@ -75,15 +75,17 @@ Titulo 2
 
 Se visualizará como:
 
-# Título 1
+Título 1
+=
 
-## Título 2
+Título 2
+-
 
 ---
 
 ## Citas
 
-Se crean utilizando el simbolo de **mayor que (>)** al inicio de una línea:
+Se crean utilizando el símbolo de **mayor que (>)** al inicio de una línea:
 
 \> Si no es correcto, no lo hagas. Si no es cierto, no lo digas. - Marco Aurelio
 
@@ -105,7 +107,7 @@ También se pueden **anidar** citas dentro de citas:
 
 \> Cita principal
 \>
-\> > Subcita
+\> > Cita anidada
 \>
 \> Otra vez principal
 
@@ -113,7 +115,7 @@ Se visualizará como:
 
 > Cita principal
 >
-> > Subcita
+> > Cita anidada
 >
 > Otra vez principal
 
@@ -135,8 +137,8 @@ Se pueden utilizar **guiones (-)**, **asteriscos (\*)** o **símbolos de suma (+
 * Primero (\*)
 * Segundo (\*)
 
-- Primero (+)
-- Segundo (+)
++ Primero (+)
++ Segundo (+)
 
 Sin importar el símbolo que se utilice, **siempre** se verán igual.
 
@@ -276,11 +278,11 @@ Para agregar la comilla sencilla oprima `alt + }` para poder utilizarlo.
 
 Es muy util cuando se quiere introducir código **en la misma línea o párrafo**
 
-### Texto preformateado
+### Texto pre-formateado
 
 La otra manera es utilizando **4 espacios** al inicio de un párrafo:
 
-    Este es un texto preformateado
+    Este es un texto pre-formateado
     Puede tener varias líneas siempre que empiecen con 4 espacios
 
 Comparado con la etiqueta "\<pre>" de HTML

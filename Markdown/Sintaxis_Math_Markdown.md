@@ -60,7 +60,7 @@ raíz de $4:
 
 Una vez visto cómo funciona, empezaremos con las funciones básicas:
 
-1. **Suma:** Se coloca un valor (puede ser numérico o algebráico), el **símbolo de suma (+)** y otro valor cualquiera: \$\$ R = a + b $$
+1. **Suma:** Se coloca un valor (puede ser numérico o algebraico), el **símbolo de suma (+)** y otro valor cualquiera: \$\$ R = a + b $$
 
 $$ R = a + b $$
 
@@ -109,7 +109,7 @@ $$x^2 = 9$$
 $$(x + 5)^2$$
 $$e^{x^2 + 3}$$
 
-2. **Raíces:** Para hacer raices, se utiliza el elemento **\sqrt**. Luego de escribir el elemento, se puede colocar un valor o una operación dentro de **llaves ({})**. Si se quiere cambiar el valor de la raíz, se debe colocar **entre el elemento y las llaves** un par de **corchetes ([])** y dentro, poner el nuevo valor de la raíz
+2. **Raíces:** Para hacer raíces, se utiliza el elemento **\sqrt**. Luego de escribir el elemento, se puede colocar un valor o una operación dentro de **llaves ({})**. Si se quiere cambiar el valor de la raíz, se debe colocar **entre el elemento y las llaves** un par de **corchetes ([])** y dentro, poner el nuevo valor de la raíz
 
 $$\sqrt{a}$$
 $$h=\sqrt{a^2 + b^2}$$
