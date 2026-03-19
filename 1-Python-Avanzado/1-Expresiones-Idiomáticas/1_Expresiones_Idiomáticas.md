@@ -108,7 +108,7 @@ De esta manera, nos ahorramos varias líneas de código creando los elementos ne
 cuadrados = []
 
 for i in range(1,5):
-    cuadrados.append(i)
+    cuadrados.append(i**2)
 ```
 
 En la siguiente sección se profundizará más sobre los tipos de comprensiones que existen en Python.
