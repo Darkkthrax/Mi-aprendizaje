@@ -149,9 +149,11 @@ Para subir commits, primero se debe pasar por el *stage area* para verificar qu�
 
 - `git add .` -> Agregará **todos los cambios** y **todos los archivos**.
 - `git add *.formato` -> Agregará **todos los archivos** que cuenten con el **formato deseado** (*.py, *.js, etc).
-- `git add nombre-archivo.formato` -> Agregará únicamente **el archivo mombrado en específico** (Puede ser un archivo de código, documentación, etc).
+- `git add nombre-archivo.formato` -> Agregará únicamente **el archivo nombrado en específico** (Puede ser un archivo de código, documentación, etc).
 
 A cualquiera de estas formas se le puede agregar el comando `-p` después de `git add` para abrir una interfaz que permitirá escoger y depurar los cambios que se quieren comentar (o hacer *"commit"*) de los archivos seleccionados, permitiendo mantener el orden y la organización de las modificaciones realizadas hasta el momento de hacer commit.
+
+<!-- TODO: Ahondar en los comandos dentro de `git add -p .` -->
 
 ---
 
