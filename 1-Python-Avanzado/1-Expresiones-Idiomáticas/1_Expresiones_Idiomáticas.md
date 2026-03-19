@@ -94,6 +94,29 @@ Mostrará el mensaje alternativo con cualquiera de las siguiente opciones: `0, F
 
 ---
 
+## Comprensiones de estructuras de datos.
+
+Python cuenta con maneras simplificadas para crear elementos en listas, diccionarios y sets (o conjuntos). También cuentan como expresiones idiomáticas porque permite la **definición de elementos** en estructuras de datos de manera más **simplificada**. Un breve ejemplo, podría ser el siguiente:
+
+```python
+# Creación de una lista con los cuadrados desde el 1 al 5
+cuadrados = [i**2 for i in range(1, 5)]
+```
+De esta manera, nos ahorramos varias líneas de código creando los elementos necesarios únicamente con **1 sola línea de código**. Si lo hiciéramos de la manera tradicional, quedaría de la siguiente manera:
+
+```python
+cuadrados = []
+
+for i in range(1,5):
+    cuadrados.append(i)
+```
+
+En la siguiente sección se profundizará más sobre los tipos de comprensiones que existen en Python.
+
+- [Comprensión de listas](/1-Python-Avanzado/2-Comprensiones/1_Comprensión_de_Listas.md)
+
+---
+
 ## Referencias
 
 1. [Python Intermedio - 6. Operadores Ternarios](https://python-intermedio.readthedocs.io/es/latest/ternary_operators.html)
