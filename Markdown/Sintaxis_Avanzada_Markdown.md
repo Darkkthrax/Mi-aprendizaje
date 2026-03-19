@@ -77,6 +77,27 @@ Si no se quiere usar una nota, se pueden utilizar **citas**:
 
 > **IMPORTANTE:** Una cita que puede reemplazar las notas
 
+
+### Notas a partir de citas
+
+Hay otra manera de crear notas a partir de las citas, son más visuales que las anteriores e incluso **son compatibles con GitHub**. Se crean empezando una línea con el símbolo de **mayor que (>)** seguido por un par de **corchetes ([ ])** al cual, en su interior, se le colocará el tipo de nota a crear y, por último, se crea una **nueva línea** con el símbolo de **mayor que (>)** al inicio para crear el mensaje de la nota:
+
+> [!NOTE]
+> Esta es mi nota para GitHub.
+
+> [!WARNING]
+> Esta es mi advertencia.
+
+Si queremos agregar un título diferente, podemos colocarlo en la **línea del tipo de nota** que se está creando:
+
+> [!ERROR] Ocurrió Un Error
+> Este es mi error con título.
+
+> [!TIP] Consejo
+> Evita anidar notas si subirás documentación a GitHub.
+> >[!ERROR] Error De GitHub
+> > Es muy probable que se generen errores.
+
 ---
 
 ### Notas al pie (Footnotes)
@@ -139,6 +160,12 @@ Esto permite que Markdown sea más flexible. De lo contrario, lo tomará como te
     - Segundo elemento
 
 </details> 
+
+---
+
+## Referencias
+
+1. [GitHub Docs - Sintaxis de forma básica](https://docs.github.com/es/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
 
 ---
 
