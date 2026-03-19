@@ -14,7 +14,7 @@ else:
     código_si_falso
 ```
 
-> [!NOTE] Nota
+> [!NOTE]
 > Puedes probar los ejemplos funcionales que aparezcan en este documento en el archivo **[2. Ejemplos.py](/1-Python-Avanzado/1-Expresiones-Idiomáticas/2_Ejemplos.py)** que encontrarás en esta carpeta.
 
 ---
@@ -35,7 +35,7 @@ mensaje = "La persona puede votar" if edad >= 18 else: "La persona no puede vota
 print(mensaje)
 ```
 
-> [!Warning] Advertencia
+> [!Warning]
 > Un problema que tienen la mayoría de operadores ternarios es que **solo permiten ejecutar 1 línea de código** en cada resultado de la expresión. Se permiten utilizar funciones si se requiere ejecutar un bloque de código más extenso en caso de cumplir o no una condición, o devolverá un valor único o estructura de datos de cualquier tipo.
 
 ---
