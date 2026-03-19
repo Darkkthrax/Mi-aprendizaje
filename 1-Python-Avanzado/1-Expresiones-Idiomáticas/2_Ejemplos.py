@@ -15,9 +15,20 @@ print(f"Resultado ejemplo 2: {mensaje}")
 # print(3 if condicion else 1/0)
 
 # valor = (1/0, 3)[condicion]
-# print(valor)
+# print(f"Resultado ejemplo 3: {valor}")
 
 # Ejemplo 4.
 existencias = 0
 mensaje = existencias or "No existen productos"
-print(mensaje)
+print(f"Resultado ejemplo 4: {mensaje}")
+
+# Ejemplo 5.
+cuadrados = [i**2 for i in range(1, 5)]
+print(f"Resultado ejemplo 5: {cuadrados}")
+
+#E Ejemplo 6.
+cuadrados = []
+
+for i in range(1,5):
+    cuadrados.append(i**2)
+print(f"Resultado ejemplo 6: {cuadrados}")
