@@ -11,7 +11,7 @@ Para crear tablas utilizando Markdown, se utiliza el símbolo **pipe (|)** para 
 | Colombia | Bogotá  |
 | Rusia    | Moscú   |
 
-## Listas de tareas o de chequeos (Task/check list)
+## Listas de tareas o de chequeo (Task/check list)
 
 Se utiliza la sintaxis de una **lista desordenada**, pero después del símbolo utilizado, se colocan inmediatamente después un par de **corchetes con un espacio** para marcar que un elemento de la lista aún está listo. Para marcarlo como *Hecho*, se debe colocar **una x** dentro de los corchetes:
 
@@ -39,7 +39,7 @@ def login():
 
 ```java
 // Java
-Public static void maint(String[] args){
+Public static void main(String[] args){
     String mi_texto = "Hola Mundo";
     System.out.println(mi_texto);       // Imprimirá "Hola Mundo"
 }
@@ -47,7 +47,7 @@ Public static void maint(String[] args){
 
 ## Bloques estilo "Nota" (Admonitions)
 
-Para crear bloques estilo nota, se utilizan **3 signos de exclamación (!!!)** seguido con **una categoría** (note, warning, tip, error), y en la siguiente línea, utilizando **identación de 4 espacios**.
+Para crear bloques estilo nota, se utilizan **3 signos de exclamación (!!!)** seguido con **una categoría** (note, warning, tip, error), y en la siguiente línea, utilizando **indentación de 4 espacios**.
 
 !!! note
     Esto es una nota
@@ -83,7 +83,7 @@ Si no se quiere usar una nota, se pueden utilizar **citas**:
 
 Permite colocar **notas al pie**  del archivo. Para crearlo, se utilizan un **par de corchetes ([ ])** que almacenarán un **circunflejo (^)** seguido por un **número o palabra** que hará referencia a esta nota al pie del archivo.[^1]
 
-Nótese que podemos iteractuar con la referencia en línea [^ejemplo]. Al utilizar una **palabra** como referencia, automáticamente Markdown colocará la numeración en la visualización del archivo
+Nótese que podemos interactuar con la referencia en línea [^ejemplo]. Al utilizar una **palabra** como referencia, automáticamente Markdown colocará la numeración en la visualización del archivo
 
 [^1]: Explicación del tema más extenso.
 [^ejemplo]: También podemos devolvernos usando la flecha que hay al final de la línea de explicación -->
@@ -110,7 +110,7 @@ Como vimos en la guía básica, Markdown permite insertar código HTML directame
 Este es un bloque de código creado con HTML en Markdown
 </code>
 
-De esta manera, se pueden **centrar imágnes** o agregar cualquier elemento de HTML sin problema de compatibilidad.
+De esta manera, se pueden **centrar imágenes** o agregar cualquier elemento de HTML sin problema de compatibilidad.
 
 #### Secciones colapsables (Collapsible sections)
 
@@ -131,11 +131,11 @@ Y este es el contenido que se ocultará. Podemos colocar elementos nativos de Ma
 Y, hablando de notas:
 
 !!!tip Consejo
-    Cuando utilices una sección colapsable, para poder utilizar elementos nativos de markdown deberás comenzar nuevas líneas **sin utilizar identación**.
+    Cuando utilices una sección colapsable, para poder utilizar elementos nativos de markdown deberás comenzar nuevas líneas **sin utilizar indentación**.
 
 Esto permite que Markdown sea más flexible. De lo contrario, lo tomará como texto de código:
 
-    - Este es mi texto de código, no pude hacer una lísta con esto
+    - Este es mi texto de código, no pude hacer una lista con esto
     - Segundo elemento
 
 </details> 
