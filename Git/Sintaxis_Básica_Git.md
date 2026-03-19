@@ -18,15 +18,15 @@ git config --global user.email "un@email.com"
 - **user.name:** Es el nombre o alias que utilizará Git para mostrar **quién realizó los cambios**. Si ya se cuenta con una cuenta de Github, es recomendable **colocar el alias de la cuenta** en este apartado.
 - **user.email:** Es el correo que **identificará** la cuenta asociada a los cambios. Prácticamente, Git lo toma como un identificador **único**.
 
-!!!note Nota
-    Para ver la configuración global existente en Git, se utiliza el comando `git config --global --list`
+> [!NOTE]
+> Para ver la configuración global existente en Git, se utiliza el comando `git config --global --list`
 
-!!!tip Consejo
-    Si quieres cambiar el nombre de usuario en un repositorio específico, solo debes ejecutar el código **sin utilizar el parámetro** `global`
-
-    ```bash
-    git config user.name "Alias"
-    ```
+> [!TIP]
+> Si quieres cambiar el nombre de usuario en un repositorio específico, solo debes ejecutar el código **sin utilizar el parámetro** `global`
+> 
+>    ```bash
+>    git config user.name "Alias"
+>    ```
 
 ### Creación de carpeta del proyecto
 
@@ -37,13 +37,13 @@ mkdir nombre-del-proyecto
 cd nombre-del-proyecto
 ```
 
-!!!note Nota
-    Si se quiere crear una carpeta **que contenga espacios**, podemos utilizar comillas simples ('nombre con espacios') o dobles ("nombre con espacios") de manera que bash pueda comprender el nombre en su totalidad. De lo contrario, creará una carpeta nueva **para cada una** de las palabras del nombre.
-
-    ```bash
-    mkdir 'Mi carpeta'
-    cd 'Mi carpeta'
-    ```
+>[!NOTE]
+> Si se quiere crear una carpeta **que contenga espacios**, podemos utilizar comillas simples ('nombre con espacios') o dobles ("nombre con espacios") de manera que bash pueda comprender el nombre en su totalidad. De lo contrario, creará una carpeta nueva **para cada una** de las palabras del nombre.
+>
+>   ```bash
+>   mkdir 'Mi carpeta'
+>   cd 'Mi carpeta'
+>   ```
 
 Luego, se inicializa el **repositorio local**:
 
@@ -59,8 +59,8 @@ Luego, se utilizan los comandos `git add .` para añadir **todos** los archivos 
 
 Por último, utilizamos el comando `git commit` para crear el primer commit.
 
-!!!tip Consejo
-    Si queremos que un **commit** tenga un mensaje incrustado, podemos agregar el parámetro `-m` seguido del mensaje (entre comillas).
+> [!TIP]
+> Si queremos que un **commit** tenga un mensaje incrustado, podemos agregar el parámetro `-m` seguido del mensaje (entre comillas).
 
 ```bash
 echo "# Mi Proyecto" >> README.md
@@ -86,11 +86,11 @@ Aquí, nos permitirá configurar cómodamente nuestro cliente de GitHub con paso
 Una vez realizada la configuración, podemos crear el repositorio de nuestro proyecto utilizando el siguiente comando:
 
 ```bash
-gh repo create nombre-del-repositorio --public # --private si se quiere crear un repositorio privado
+gh repo create nombre-del-repositorio --public # --private para repositorios privados
 ```
 
-!!!note Nota
-    Al igual que al crear la carpeta de nuestro proyecto, si queremos que el repositorio tenga un nombre con espacios podemos colocar el nombre **entre comillas** (dobles o simples).
+> [!NOTE]
+> Al igual que al crear la carpeta de nuestro proyecto, si queremos que el repositorio tenga un nombre con espacios podemos colocar el nombre **entre comillas** (dobles o simples).
 
 ### Conexión del repositorio local con Github
 

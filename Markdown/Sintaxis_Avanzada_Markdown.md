@@ -88,13 +88,13 @@ Hay otra manera de crear notas a partir de las citas, son más visuales que las 
 > [!WARNING]
 > Esta es mi advertencia.
 
-Si queremos agregar un título diferente, podemos colocarlo en la **línea del tipo de nota** que se está creando:
+Si queremos agregar un título diferente, podemos colocarlo en la **línea del tipo de nota** que se está creando (Aunque para GitHub **NO** funciona):
 
 > [!ERROR] Ocurrió Un Error
 > Este es mi error con título.
 
 > [!TIP] Consejo
-> Evita anidar notas si subirás documentación a GitHub.
+> Evita anidar o ponerle título a tus notas si subirás documentación a GitHub.
 > >[!ERROR] Error De GitHub
 > > Es muy probable que se generen errores.
 
