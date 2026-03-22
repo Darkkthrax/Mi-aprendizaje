@@ -18,7 +18,7 @@ cubos = [i**3 for i in range(1,11)]
 
 Con esta manera simplificada, ahorramos líneas de código y construimos listas eficientemente.
 
-### Estructura
+## Estructura
 
 Para crear una comprensión de lista, se sigue una estructura similar a esta:
 
@@ -34,7 +34,7 @@ Donde:
 
 Con esta estructura, se pueden almacenar resultados de funciones, modificaciones de una lista previamente creada, modificaciones de un rango numérico, entre muchas otras posibilidades. Algunos ejemplos:
 
-#### Ejemplo con función:
+**Ejemplo con función:**
 
 ```python
 def raíz(número, índice):
@@ -43,7 +43,7 @@ def raíz(número, índice):
 raíces_cuadradas = [raíz(i, 2) for i in range(1, 6)]
 # [1.0, 1.4142135623730951, 1.7320508075688772, 2.0, 2.23606797749979]
 ```
-#### Ejemplo modificando una lista:
+**Ejemplo modificando una lista:**
 
 ```python
 frutas = ["Mango", "Fresa", "Pera", "Manzana", "Uva"]
@@ -51,6 +51,56 @@ frutas = ["Mango", "Fresa", "Pera", "Manzana", "Uva"]
 dulces = [f"Dulce de {fruta}" for fruta in frutas]
 # ['Dulce de Mango', 'Dulce de Fresa', 'Dulce de Pera', 'Dulce de Manzana', 'Dulce de Uva']
 ```
+
+**Ejemplo modificando un rango numérico:**
+
+```python
+# El triple de los números de un rango del 0 al 10
+triples = [i*3 for i in range(0, 11)]
+# [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30]
+```
+
+---
+
+### Anidar ciclos de comprensión
+
+También se pueden **anidar** ciclos _for_ para **repetir** operaciones en una comprensión:
+
+```python
+# Repetir palabras
+palabras = ["Hola", "Python", "Variable"]
+
+repetición = [palabra for palabra in palabras for _ in range(2)]
+# ['Hola', 'Hola', 'Python', 'Python', 'Variable', 'Variable']
+```
+
+En este ejemplo, las palabras de la lista inicial se repitieron 2 veces.
+
+---
+
+### Agregar condicionales
+
+Una gran ventaja con la que cuentan las comprensiones de listas es **poder agregar condicionales** para filtrar información. Para hacerlo, se agrega **después del ciclo** un operador ternario **sin una sección _else_**:
+
+```python
+[expresión for elemento in iterable if condición]
+```
+
+Un ejemplo podría ser:
+
+```python
+frutas = ["Mango", "Fresa", "Pera", "Manzana", "Uva", "Mandarina", "Naranja"]
+
+frutas_sin_m = [fruta for fruta in frutas if ("m" not in fruta.lower())]
+# ['Fresa', 'Pera', 'Uva', 'Naranja']
+```
+
+>[!NOTE]
+> Si se coloca la sección _"else"_, el código generará un **error**.
+
+La siguiente lección mostrará cómo funcionan las **comprensiones de diccionarios**.
+
+- [Comprensión de diccionarios](./2_Comprensión_de_Diccionarios.md)
 
 ---
 
