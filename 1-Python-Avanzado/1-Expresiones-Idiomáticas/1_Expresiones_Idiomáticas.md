@@ -113,7 +113,7 @@ for i in range(1,5):
 
 En la siguiente sección se profundizará más sobre los tipos de comprensiones que existen en Python.
 
-- [Comprensión de listas](/1-Python-Avanzado/2-Comprensiones/1_Comprensión_de_Listas.md)
+- [Comprensión de listas](/1-Python-Avanzado/2-Comprensiones/1_1_Comprensión_de_Listas.md)
 
 ---
 

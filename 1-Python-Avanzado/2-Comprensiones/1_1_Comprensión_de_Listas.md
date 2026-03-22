@@ -98,9 +98,12 @@ frutas_sin_m = [fruta for fruta in frutas if ("m" not in fruta.lower())]
 >[!NOTE]
 > Si se coloca la sección _"else"_, el código generará un **error**.
 
+>[!TIP]
+> [Aquí](./1_2_Comprensión_de_Listas_Ejemplos.py) puedes revisar los ejemplos que vimos en este archivo.
+
 La siguiente lección mostrará cómo funcionan las **comprensiones de diccionarios**.
 
-- [Comprensión de diccionarios](./2_Comprensión_de_Diccionarios.md)
+- [Comprensión de diccionarios](./2_1_Comprensión_de_Diccionarios.md)
 
 ---
 
