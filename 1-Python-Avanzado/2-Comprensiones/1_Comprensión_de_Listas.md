@@ -26,6 +26,32 @@ Para crear una comprensión de lista, se sigue una estructura similar a esta:
 [expresión for {elemento_del_iterable} in {iterable}]
 ```
 
+Donde:
+
+- `expresión` puede ser un **código** de una línea que maneje el `elemento_del_iterable` para agregarlo o modificarlo de la lista; o un **llamado a una función** que **devuelva** un valor para agregarlo a la lista.
+- `elemento_del_iterable` será la **variable** que almacenará temporalmente cada elemento del `iterable` para ser utilizado en la `expresión`.
+- `iterable` será cualquier **función o estructura de datos** que permita al ciclo `for` iterar por sus elementos.
+
+Con esta estructura, se pueden almacenar resultados de funciones, modificaciones de una lista previamente creada, modificaciones de un rango numérico, entre muchas otras posibilidades. Algunos ejemplos:
+
+#### Ejemplo con función:
+
+```python
+def raíz(número, índice):
+    return número**(1/índice)
+
+raíces_cuadradas = [raíz(i, 2) for i in range(1, 6)]
+# [1.0, 1.4142135623730951, 1.7320508075688772, 2.0, 2.23606797749979]
+```
+#### Ejemplo modificando una lista:
+
+```python
+frutas = ["Mango", "Fresa", "Pera", "Manzana", "Uva"]
+
+dulces = [f"Dulce de {fruta}" for fruta in frutas]
+# ['Dulce de Mango', 'Dulce de Fresa', 'Dulce de Pera', 'Dulce de Manzana', 'Dulce de Uva']
+```
+
 ---
 
 ## Referencias:
