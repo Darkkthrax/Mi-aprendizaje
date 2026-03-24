@@ -87,6 +87,37 @@ counter = [i for i in range(1,11)]
 >>>>>>> iss19:counter.py
 ```
 
+En este ejemplo, suponemos que el puntero `HEAD` está posicionado en la rama `main`. En este caso, el archivo `counter.py` es diferente en ambas ramas. La parte superior de `=======` es el contenido conflictivo en el archivo almacenado en la rama principal (En la que se encuentra actualmente el `HEAD`), mientras que la parte inferior es el contenido conflictivo del mismo archivo, pero en la rama `iss19` (issue - 19).
+
+En estos casos, podemos seleccionar **cualquiera de las 2 opciones** con el mouse para aplicarlo en el nuevo _commit merge_ que se está generando; o, si queremos una solución **diferente**, tendremos que escribir el **nuevo código** para **ambos archivos** en las posiciones conflictivas para que Git lo pueda almacenar correctamente en el _commit merge_.
+
+Supongamos que en este ejemplo, la solución es una diferente. Para ello, podríamos reemplazar en ambas posiciones conflictivas el siguiente código:
+
+```python
+counter = [i*2 for i in range(1,11)] # Por ejemplo
+```
+
+Al reemplazar ambos conflictos, este **nuevo código** se guardará para el archivo en el _commit merge_, solucionando el conflicto.
+
+Una vez solucionados los conflictos (de cualquiera de las maneras), se agrega el archivo (o los archivos) al _staging area_ utilizando `git add`. Si Git no genera un error, significa que el conflicto fue solucionado y se puede continuar con el _commit merge_.
+
+#### Resolución con Herramienta Gráfica
+
+Git cuenta con una herramienta gráfica en terminal para **resolver conflictos** de manera **gráfica**. Para usarlo, se utiliza el comando `git mergetool`. Dependiendo del sistema, puede que Git seleccione automáticamente una de las herramientas para manejar conflictos de fusión (aparecerá al final del mensaje en la última línea: `Hit return to start merge resolution tool (nombre_herramienta):`).
+
+Para utilizar alguna otra herramienta, se puede copiar después de los 2 puntos del **mensaje final** el nombre de la herramienta deseada. Aparecerán debajo del siguiente mensaje: `'git mergetool' will now attempt to use one of the following tools:`
+
+Algunos ejemplos son:
+
+```bash
+opendiff kdiff3 tkdiff xxdiff meld tortoisemerge gvimdiff diffuse diffmerge ecmerge p4merge
+araxis bc3 codecompare vimdiff emerge
+```
+Al finalizar el uso de cualquiera de las herramientas, Git preguntará si el _merge_ fue exitoso. Si confirmamos que lo fue, Git automáticamente colocará en el _staging area_ los archivos modificados por las herramientas para poder realizar el _commit merge_. Se puede utilizar el comando `git status` para verificar que todos los conflictos han sido resueltos antes de ejecutar `git commit`.
+
+Una vez **resueltos TODOS los conflictos**, ahora sí se puede crear un _commit_ ejecutando `git commit`. Aparecerá un mensaje predeterminado, pero se puede modificar para agregar más información, si es necesario (como explicar cómo se solucionaron los conflictos y por qué se tomaron ciertas decisiones).
+
+
 ---
 
 ## Referencias:
