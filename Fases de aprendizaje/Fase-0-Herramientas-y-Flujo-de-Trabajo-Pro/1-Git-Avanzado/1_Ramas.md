@@ -117,6 +117,65 @@ Al finalizar el uso de cualquiera de las herramientas, Git preguntará si el _me
 
 Una vez **resueltos TODOS los conflictos**, ahora sí se puede crear un _commit_ ejecutando `git commit`. Aparecerá un mensaje predeterminado, pero se puede modificar para agregar más información, si es necesario (como explicar cómo se solucionaron los conflictos y por qué se tomaron ciertas decisiones).
 
+---
+
+## Administración de Ramas (Branch Management)
+
+Una vez comprendido cómo funcionan las ramas, podemos revisar más a fondo algunas herramientas que proporciona Git para manejar y administrar ramas.
+
+Primero, tenemos el comando `git branch`. Además de crear y eliminar ramas, permite revisar **todas** las ramas existentes. Simplemente se ejecuta el comando **sin argumentos adicionales**. Al ejecutarlo mostrará la lista de ramas existentes y mostrará con un **asterisco** la rama a la que está apuntando el puntero `HEAD`:
+
+```bash
+git branch
+* main
+  feat:nuevo-buscador
+```
+
+En este ejemplo, el proyecto tiene 2 ramas y el puntero `HEAD` está en la rama `main`.
+
+Si agregamos el argumento `-v`, Git nos mostrará una lista de los **últimos commits** para cada una de las ramas. El comando completo sería: `git branch -v`.
+
+Los argumentos `--merged` y `--no-merged` permiten revisar las ramas que estén **fusionadas** y las que **no están fusionadas**, respectivamente; respecto a la **rama a la que esté apuntando `HEAD`** (no necesariamente es la rama principal en todos los casos).
+
+Cuando se ejecuta `git branch --merged`, Git mostrará un listado de todas las ramas a las que se les ha hecho **merge**. Las ramas que **NO** tengan un **asterisco** en el listado pueden ser eliminadas usando el comando `git branch -d nombre-rama`.
+
+Al ejecutar `git branch --no-merged`, mostrará todas las ramas a las que **aún no se le ha hecho merge** a la rama principal. Intentar eliminar alguna de las ramas en esta lista usando `git branch -d` lanzará un **error**. Para eliminar una rama de esta lista (y **perder todos los cambios realizados**), se utiliza el comando `git branch -D nombre-rama`.
+
+> [!TIP]
+> Para revisar el listado de ramas fusionadas o sin fusionar **con respecto a una rama en específico**, se puede agregar el **nombre de la rama** a los comandos `--merge` y `--no-merge`, de manera que, desde una rama secundaria, **se puedan revisar las ramas fusionadas o sin fusionar con respecto a otra rama**, sin necesidad de cambiar el puntero `HEAD`. Por ejemplo:
+> ```
+> git branch --merge main
+> ```
+> Este comando mostrará las ramas fusionadas **con respecto a la rama principal** desde **cualquier rama del proyecto**.
+
+### Cambiar el nombre de las ramas
+
+> [!WARNING]
+> Ten cuidado de realizar cambios de nombre en las ramas que **aún estén siendo utilizadas** por otros colaboradores. Podría generar un **error**.
+
+Si en algún momento se quisiera cambiar el nombre de una rama por alguna razón, tendríamos que cambiarlo de manera **local** y **remotamente**.
+
+Para cambiar el nombre de una rama localmente, usamos el comando `git branch --move antiguo-nombre nuevo-nombre`.
+
+Si se quisiera cambiar el nombre de manera remota, primero se **debe** cambiar el nombre localmente y luego ejecutar el comando `git push --set-upstream origin nuevo-nombre`. De esta manera, se creará remotamente una nueva rama con el nuevo nombre, pero no se eliminará o no reemplazará a la antigua rama remota. Para eliminar la antigua rama remota (con el antiguo nombre), se utiliza el comando `git push origin --delete antiguo-nombre`.
+
+### Cambiar el nombre de la rama principal
+
+> [!WARNING]
+> Cambiar el nombre de la rama principal (main/master/default/mainline/...) **romperá** las integraciones, servicios, utilidades y scripts o constructores que tenga utilice repositorio. Antes de hacer el cambio de nombre, **SIEMPRE** se debe consultar previamente con los colaboradores. También se debe realizar una búsqueda minuciosa de cada una de las referencias de la rama principal en **TODOS** los archivos del repositorio y actualizar todas las referencias del antiguo nombre en el código y los scripts para que el proyecto pueda continuar funcionando.
+
+Para cambiar el nombre de la rama principal, se utiliza el **mismo comando** para cambiar ramas secundarias: `git branch --move antiguo-nombre nuevo-nombre`. De igual manera, se debe renombrar de manera **remota** usando el comando `git push --set-upstream origin nuevo-nombre`. Al igual que las ramas secundarias, la rama antigua **seguirá existiendo** después de subir la nueva rama principal. Los otros colaboradores seguirán manejando la rama antigua como rama principal hasta que se hagan unos ajustes adicionales:
+
+Se debe realizar lo siguiente:
+
+- Actualizar el código y/o la configuración de cualquier proyecto que dependa del proyecto modificado.
+- Actualizar la configuración de los testers de código.
+- Ajustar los scripts de construcción y de lanzamiento.
+- Redirigir las configuraciones en el host del repositorio para configuraciones como la ramas por defecto del repositorio, reglas de fusión (merge), y otras configuraciones que **necesiten** el nombre de la rama principal para poder funcionar.
+- Actualizar las referencias a la antigua rama en la documentación.
+- Cerrar o fusionar cualquier pull request que apunte a la antigua rama.
+
+Una vez realizadas todas estas tareas y se compruebe que la nueva rama funciona **exactamente** como la antigua rama principal, se puede proceder a eliminar la rama remota antigua con el comando `git push origin --delete antiguo-nombre`.
 
 ---
 
@@ -124,6 +183,7 @@ Una vez **resueltos TODOS los conflictos**, ahora sí se puede crear un _commit_
 
 1. [Git - Branches in a Nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
 2. [Git - Basic Branching and Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
+3. [Git - Branch Management](https://git-scm.com/book/en/v2/Git-Branching-Branch-Management)
 
 ---
 
