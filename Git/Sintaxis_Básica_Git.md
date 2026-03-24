@@ -145,6 +145,8 @@ De esta manera, podremos subir y conectar el proyecto al repositorio remoto de G
 
 ## Subir Commits y Traer Código del Repositorio
 
+### Staging Area
+
 Para subir commits, primero se debe pasar por el *stage area* para verificar qué cambios se quieren implementar al repositorio. Para añadir archivos al *staging area*, se utilizan los comandos `git add` o `git stage` (Cualquiera de los 2 funciona, tienen el mismo propósito). Dependiendo de qué agreguemos, puede realizar diferentes acciones:
 
 - `git add .` -> Agregará **todos los cambios** y **todos los archivos**.
@@ -154,6 +156,19 @@ Para subir commits, primero se debe pasar por el *stage area* para verificar qu�
 A cualquiera de estas formas se le puede agregar el comando `-p` después de `git add` para abrir una interfaz que permitirá escoger y depurar los cambios que se quieren comentar (o hacer *"commit"*) de los archivos seleccionados, permitiendo mantener el orden y la organización de las modificaciones realizadas hasta el momento de hacer commit.
 
 <!-- TODO: Ahondar en los comandos dentro de `git add -p .` -->
+
+#### Restaurar Elementos del Staging Area
+
+Para restaurar elementos del _staging area_ (ya sea para agregarles más cambios antes de hacer commits u ordenar correctamente los archivos que irán en un commit), se utilizan los siguientes comandos:
+
+- `git restore --staged .` restaurará TODOS los archivos del _staging area_.
+- `git restore --staged {nombre_archivo}` restaurará únicamente el archivo nombrado del _staging area_.
+
+---
+
+## Reiniciar Commits Locales
+
+En caso de querer **reiniciar** una cantidad de commits específicos (comenzando desde el último realizado), se utiliza el commando `git reset --soft HEAD~n` (donde `n` representa la cantidad de commits a reiniciar).
 
 ---
 
