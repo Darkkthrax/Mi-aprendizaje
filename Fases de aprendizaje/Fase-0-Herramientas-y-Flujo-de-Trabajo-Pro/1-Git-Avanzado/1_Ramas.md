@@ -227,7 +227,64 @@ La idea de este flujo de trabajo es mantener un nivel de estabilidad alto, graci
 
 ### Ramas por temática
 
-Este tipo de flujo de trabajo sirve para **proyectos de cualquier tamaño**. Consiste en crear ramas de trabajo que manejen **un único tema**. Con esta estructura, cada rama representará un **problema** o **nueva funcionalidad** (cualquier **tema** que modifique, agregue o arregle funcionalidades del proyecto).
+Este tipo de flujo de trabajo sirve para **proyectos de cualquier tamaño**. Consiste en crear ramas de trabajo que manejen **un único tema**. Con esta estructura, cada rama representará un **problema** o **nueva funcionalidad** (cualquier **tema en específico** que modifique, agregue o arregle funcionalidades del proyecto).
+
+Es una técnica muy útil para separar las modificaciones por contextos, haciendo que las revisiones de código sean más comprensibles debido a que cada rama tiene una temática. Además, permite almacenar los cambios por todo el tiempo que se desee (horas, días, semanas, meses...) de manera que, cada modificación sea independiente de las otras y permitan fusionarse una vez se comprueba la funcionalidad y estabilidad del proyecto. Un ejemplo podría ser:
+
+```mermaid
+gitGraph
+
+  commit id: "C1"
+  checkout main
+  commit id: "C2"
+  branch iss20
+  branch feat-new-searcher
+  checkout iss20
+  commit id: "C3"
+  commit id: "C4"
+  checkout feat-new-searcher
+  commit id: "C5"
+  branch feat-new-searcher-v2
+    checkout feat-new-searcher
+  commit id: "C6"
+  commit id: "C7"
+  checkout feat-new-searcher-v2
+  commit id: "C8"
+```
+
+En este ejemplo, las ramas `iss20` y `feat-new-searcher` fueron creados en el mismo commit de `main` y cada uno maneja un tema distinto (en este caso, `iss20` es una rama para arreglar el *issue* (o problema) 20 de GitHub y `feat-new-searcher` puede ser una rama para crear un nuevo buscador para el proyecto). Además, la rama `feat-new-searcher` cuenta con una rama adicional que sirve para probar una segunda manera de agregar el nuevo buscador, usando la rama `feat-new-searcher-v2`.
+
+Si quisiéramos agregar las ramas de solución del problema 20 `iss20` y el nuevo buscador en su segunda versión `feat-new-searcher-v2`, la organización del proyecto quedaría de la siguiente manera:
+
+```mermaid
+gitGraph
+
+  commit id: "C1"
+  checkout main
+  commit id: "C2"
+  branch iss20
+  branch feat-new-searcher
+  checkout iss20
+  commit id: "C3"
+  commit id: "C4"
+  checkout main
+  merge iss20
+  checkout feat-new-searcher
+  commit id: "C5"
+  branch feat-new-searcher-v2
+  checkout feat-new-searcher
+  commit id: "C6"
+  commit id: "C7"
+  checkout feat-new-searcher-v2
+  commit id: "C8"
+  checkout main
+  merge feat-new-searcher-v2
+```
+
+En este caso, al hacer merge con la segunda versión del buscador se **perderán** los commits adicionales de la primera versión (C6 y C7), eliminando los avances realizados e implementando los cambios o adiciones realizados en la segunda versión de la nueva funcionalidad.
+
+> [!NOTE]
+> Hay que recordar que estos flujos de trabajo son para trabajar de manera **local**; para trabajar de manera remota, es mejor realizar flujos de trabajo para **Git distribuido**.
 
 ---
 
