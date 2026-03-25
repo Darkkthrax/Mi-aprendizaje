@@ -179,11 +179,64 @@ Una vez realizadas todas estas tareas y se compruebe que la nueva rama funciona 
 
 ---
 
+## Flujos de Trabajo con Ramas
+
+En esta sección, aparecerán diferentes tipos de flujos de trabajo utilizando ramas en Git para una mejor organización de proyecto. (Al menos los que recomienda la guía oficial de Git).
+
+### Ramas de larga duración
+
+Debido a que Git permite realizar fusiones rápidamente, fusionar una rama con otra múltiples veces por lo general es fácil. Significa que se pueden tener múltiples ramas que siempre estarán activas y que se utilizarán constantemente en el ciclo de desarrollo, de manera que se puedan fusionar entre ellas constantemente.
+
+Este enfoque es utilizado por múltiples desarrolladores. Por ejemplo, algunos prefieren mantener en la rama `main` todo el código estable del proyecto, mientras que el desarrollo que podría corromper el código lo realizan en otra rama, y, dentro de esta rama secundaria, crean ramas que duran poco para solucionar problemas, agregar funcionalidades o cualquier modificación importante para el desarrollo del proyecto; de manera que, constantemente se estén fusionando las ramas "por capas" (se hace un arreglo o modificación importante en una rama terciaria, fusionan esta rama con la segunda rama de desarrollo y, si el código es estable para el proyecto, lo fusionan con la rama principal) de esta manera, repositorio principal contará con las nuevas modificaciones y los usuarios no tendrán problemas al utilizar la nueva versión de la aplicación.
+
+Viéndolo de manera lineal, sería algo similar al siguiente gráfico:
+
+```mermaid
+flowchart LR
+   C1((C1)) --> C2((C2)) --> C3((C3)) --> C4((C4)) --> C5((C5)) --> C6((C6)) --> C7((C7))
+   main(["main"]):::ptr --> C1
+   desarrollo(["desarrollo"]):::ptr --> C3
+   tema(["tema"]):::ptr --> C6
+   classDef ptr fill:#f5c518,stroke:#c9a000,color:#000,font-weight:bold
+```
+
+De manera más ordenada (separando cada una de las ramas), el proceso quedaría de la siguiente manera:
+
+```mermaid
+gitGraph
+
+  commit id: "C1"
+  checkout main
+  commit id: "C2"
+  branch desarrollo
+  checkout desarrollo
+  commit id: "C3"
+  commit id: "C4"
+  commit id: "C5"
+  branch tema
+  checkout tema
+  commit id: "C6"
+  commit id: "C7"
+```
+
+Por lo tanto, cuando los cambios en la rama `tema` están solucionados o completos, se puede hacer `merge` con la rama `desarrollo`, y, cuando la funcionalidad o los problemas que estén en esta rama sean estables (o mayormente estables), se puede hacer un `merge` con la rama principal.
+
+Con este flujo de trabajo, se pueden agregar más niveles de estabilidad. Algunos proyectos grandes utilizan una rama `proposed` o `pu` (proposed update) que integrará ramas que podrían no estar listas para ser fusionadas con la rama principal.
+
+La idea de este flujo de trabajo es mantener un nivel de estabilidad alto, gracias a que cada rama tendrá su "nivel de estabilidad". No es necesario utilizar muchas ramas de larga duración, pero es muy útil cuando se crean proyectos grandes o de gran complejidad.
+
+### Ramas por temática
+
+Este tipo de flujo de trabajo sirve para **proyectos de cualquier tamaño**. Consiste en crear ramas de trabajo que manejen **un único tema**. Con esta estructura, cada rama representará un **problema** o **nueva funcionalidad** (cualquier **tema** que modifique, agregue o arregle funcionalidades del proyecto).
+
+---
+
 ## Referencias:
 
 1. [Git - Branches in a Nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
 2. [Git - Basic Branching and Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
 3. [Git - Branch Management](https://git-scm.com/book/en/v2/Git-Branching-Branch-Management)
+4. [Git - Branching Workflows](https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows)
 
 ---
 
