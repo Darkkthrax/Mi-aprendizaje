@@ -288,12 +288,45 @@ En este caso, al hacer merge con la segunda versión del buscador se **perderán
 
 ---
 
+## Ramas Remotas
+
+Git cuenta con **referencias remotas**, un conjunto de elementos y punteros en los repositorios remotos. Para revisar la lista completa de las referencias remotas existentes, se utiliza el comando `git ls-remote nombre-repo-remoto` o con `git remote show nombre-repo-remoto` en ramas remotas, además de proporcionar información adicional.
+
+De igual manera, es más común y recomendable[^1] utilizar el **ramas de rastreo remoto**. Son ramas que hacen referencia al estado de **ramas remotas**. Son referencias remotas que **no se pueden modificar**, Git se encarga de modificarlos adecuadamente para que representen correctamente el estado del repositorio remoto. Permiten saber en qué condición quedan las ramas remotas desde la última vez que se hace conexión con ellas.
+
+El nombre de estas ramas referenciales se toma de la siguiente manera `variable-remota/rama`. De esta manera, si quisiéramos saber, por ejemplo, cómo está el estado actual de la rama `main` que está conectada con el repositorio remoto almacenado en la variable `origin`, debemos comprobar el estado de `origin/main`.
+
+Otro ejemplo, si en un proyecto compartido un colaborador crea una rama llamada `iss20`, localmente podríamos tener una rama `iss20`, pero para verificar el estado actual de ésta rama en el proyecto remoto, se utilizaría el nombre `origin/iss20`.
+
+Se puede decir que es la referencia que **refleja** el estado de una **rama** que está almacenada en un **repositorio remoto** en un servidor (diferente a la rama **local**, que hay en el computador, se pueden llamar de la misma manera, pero podrían contar con diferentes contenidos).
+
+> [!NOTE]
+> Los nombres `main` y `origin` no representan nada especial para Git. Simplemente son convenciones. Al crear una rama principal o clonar un proyecto (usando `git clone`), por defecto colocará los nombres de `master` y `origin`, pero pueden ser cambiados por otros (por ejemplo, `git clone -o hola` hará que la referencia al repositorio remoto se nombre como _"hola"_).
+
+Ahora, si alguien crea más commits en la rama principal del repositorio remoto y en la computadora local se hacen más commits, hará que el historial de commits de ambos repositorios estén **desactualizados**. Además, el puntero de referencia `origin/main` se mantendrá en el mismo commit desde la **última conexión** que se haya hecho con el repositorio remoto.
+
+Para **actualizar** la posición del puntero de la rama en el repositorio remoto, se utiliza el comando `git fetch nombre-remoto` (normalmente, `git fetch origin` por convención). Lo que hará este comando es verificar cualquier información o commits que la rama local no tenga y la importará como una divergencia de ramas (haciendo que la rama local sea divergente a la rama remota (el puntero `origin/rama` u `origin/main` si es la rama principal)).
+
+Se pueden crear más punteros con referencias a otras ramas de un mismo proyecto. Primero se crea la referencia de la URL, utilizando el comando `git remote add`, también para crear la conexión entre el repositorio local y remoto. Luego, se actualiza el puntero de referencia con `git fetch nombre-remoto`. Si hay datos faltantes, Git los importará automáticamente y colocará el puntero de referencia en el commit correspondiente; si no hay datos faltantes, simplemente actualizará la posición del puntero al commit correspondiente del proyecto.
+
+---
+
+## Pushing
+
+Para compartir o enlazar una rama con un repositorio remoto, se debe realizar un _**push**_ (_Empujar_, traducido literalmente). Git **NO** realiza el comando **push** automáticamente al repositorio remoto cada que se realiza un cambio, se debe realizar **explícitamente** por el usuario. De esta manera, se pueden escoger las ramas que se desean **compartir**, lo que permite tener ramas **privadas** que no necesitan ser almacenadas en un repositorio remoto ni compartidos con el mundo para que otras personas colaboren.
+
+Para compartir y subir una rama a un repositorio remoto, se utiliza el comando `git push nombre-remoto rama-local`. También se puede utilizar el comando `git push nombre-remoto rama-local:rama-remota` (tanto la rama local como la rama remota pueden tener el mismo nombre).
+
+---
+
 ## Referencias:
 
 1. [Git - Branches in a Nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
 2. [Git - Basic Branching and Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
 3. [Git - Branch Management](https://git-scm.com/book/en/v2/Git-Branching-Branch-Management)
 4. [Git - Branching Workflows](https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows)
+
+[^1]: Según la documentación oficial de Git: [Git - Remote Branches](https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches)
 
 ---
 
