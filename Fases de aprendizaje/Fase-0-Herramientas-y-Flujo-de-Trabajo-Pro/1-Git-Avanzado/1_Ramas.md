@@ -357,6 +357,18 @@ En este caso, la rama de seguimiento `iss20` tiene 2 commits locales que no se h
 
 Este comando (`git branch -vv`) **NO** se conecta a los servidores, simplemente compara las posiciones de los punteros de las ramas con los commits realizados en cada una y las guarda en caché localmente. Para revisar la lista **actualizada** de las posiciones adelantadas y atrasadas de las ramas, primero se debe **actualizar la información** de **todas** las ramas locales de seguimiento con respecto a cada una de sus ramas remotas utilizando el comando `git fetch --all` antes de ejecutar el comando `git branch -vv`.
 
+### Comando pull
+
+El comando `pull` (_"Jalar"_ traducido literalmente) es utilizado en git para **actualizar y sobre escribir** ramas remotas. Es como utilizar un comando `git fetch` seguido del comando `git merge`. A diferencia de `git fetch`, el comando `pull` realizará la fusión (`merge`) de las diferencias entre ramas de seguimiento locales y ramas remotas de manera **automática**.
+
+Cabe recordar que `git fetch` traerá los cambios al repositorio local, pero **no fusionará los cambios**, solo actualizará la posición de las ramas de seguimiento con la posición de las ramas remotas.
+
+### Eliminar ramas remotas
+
+Para eliminar una rama remota (ya sea porque se terminó una funcionalidad o se hizo lo que se tenía que hacer y se realizó una fusión con la rama principal) se utiliza el comando `git push variable-remota --delete nombre-rama-remota`.
+
+Prácticamente, elimina el puntero del servidor en el repositorio local; el servidor de Git mantendrá los datos de la rama hasta que se realice una limpieza de basura, por lo que es fácil de recuperar la información en caso de que se elimine de manera accidental.
+
 ---
 
 ## Referencias:
@@ -365,6 +377,7 @@ Este comando (`git branch -vv`) **NO** se conecta a los servidores, simplemente 
 2. [Git - Basic Branching and Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
 3. [Git - Branch Management](https://git-scm.com/book/en/v2/Git-Branching-Branch-Management)
 4. [Git - Branching Workflows](https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows)
+5. [Git - Remote Branches](https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches)
 
 [^1]: Según la documentación oficial de Git: [Git - Remote Branches](https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches)
 
