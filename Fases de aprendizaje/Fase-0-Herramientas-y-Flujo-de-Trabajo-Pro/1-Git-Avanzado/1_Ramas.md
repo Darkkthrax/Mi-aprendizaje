@@ -309,13 +309,53 @@ Para **actualizar** la posición del puntero de la rama en el repositorio remoto
 
 Se pueden crear más punteros con referencias a otras ramas de un mismo proyecto. Primero se crea la referencia de la URL, utilizando el comando `git remote add`, también para crear la conexión entre el repositorio local y remoto. Luego, se actualiza el puntero de referencia con `git fetch nombre-remoto`. Si hay datos faltantes, Git los importará automáticamente y colocará el puntero de referencia en el commit correspondiente; si no hay datos faltantes, simplemente actualizará la posición del puntero al commit correspondiente del proyecto.
 
----
 
-## Pushing
+### Pushing
 
 Para compartir o enlazar una rama con un repositorio remoto, se debe realizar un _**push**_ (_Empujar_, traducido literalmente). Git **NO** realiza el comando **push** automáticamente al repositorio remoto cada que se realiza un cambio, se debe realizar **explícitamente** por el usuario. De esta manera, se pueden escoger las ramas que se desean **compartir**, lo que permite tener ramas **privadas** que no necesitan ser almacenadas en un repositorio remoto ni compartidos con el mundo para que otras personas colaboren.
 
-Para compartir y subir una rama a un repositorio remoto, se utiliza el comando `git push nombre-remoto rama-local`. También se puede utilizar el comando `git push nombre-remoto rama-local:rama-remota` (tanto la rama local como la rama remota pueden tener el mismo nombre).
+Para compartir y subir una rama a un repositorio remoto, se utiliza el comando `git push nombre-remoto rama-local`. También se puede utilizar el comando `git push nombre-remoto rama-local:rama-remota` (tanto la rama local como la rama remota pueden tener el mismo nombre). Si se quisiera, se puede cambiar el nombre de la rama remota para que quede de otro nombre.
+
+> [!NOTE]
+> En ocasiones Git pedirá credenciales al realizar push a un servidor remoto. Para evitar que siempre pida las credenciales, se puede configurar un caché de credenciales utilizando el comando `git config --global credential.helper cache`. Normalmente es utilizado cuando se usa un servidor de Git.
+
+Con esto, los colaboradores o compañeros de trabajo pueden hacer `fetch` al servidor y les creará un nuevo puntero de referencia de la rama remota. Es importante destacar que **solo crea el puntero de referencia** (que no puede ser modificado), **no crea una rama local para editar la rama remota**.
+
+Si se quiere fusionar la nueva rama con la rama de trabajo que se esté utilizando, se utiliza el comando `git merge variable-remota/rama-remota`. Si se quiere tener una rama local para trabajar la rama remota, se puede crear una rama local con el comando `git checkout -b rama-remota variable-remota/rama-remota`, de manera que se crea una rama local con los commits realizados hasta la posición almacenada en la rama remota.
+
+### Ramas de seguimiento (tracking-branches)
+
+Al realizar un _"checkout"_ en una rama local a partir de una rama de referencia remota, crea una **rama de seguimiento** (la rama a la que hace seguimiento se le llama **rama ascendente** o _"upstream branch"_). Estas ramas de seguimiento son ramas locales que tienen una **conexión directa** con una rama remota. Si en una rama de seguimiento se utiliza el comando `git pull`, Git sabrá automáticamente en qué servidor y en qué rama debe realizar la actualización de información (ejecutar `fetch`) para traer la información faltante en la rama local.
+
+Cuando se clona un repositorio, Git automáticamente crea una rama de seguimiento `main` para la rama remota `origin/main`, pero, de ser necesario o si se quiere, se pueden traer otras ramas de un proyecto. Se puede utilizar el comando `git checkout -b rama-remota variable-remota/rama-remota`, o también sirve el comando `git checkout --track variable-remota/rama-remota`, ambas harán que se creen ramas de seguimiento para ramas remotas.
+
+Si se quisiera cambiar el nombre de la rama local de seguimiento, podemos usar el comando `git checkout -b rama-remota variable-remota/rama-remota`, pero cambiar el nombre después del atributo `-b` por el nombre deseado para la rama de seguimiento.
+
+Ahora, hay una manera más corta de crear estas ramas de seguimiento remoto, pero se debe cumplir las siguientes condiciones:
+
+1. Que no exista una rama local con el mismo nombre de la rama remota.
+2. Que exista una única rama con el nombre de la rama a clonar en el repositorio remoto.
+
+Teniendo esas condiciones cumplidas, se puede utilizar el comando `git checkout rama-remota` y automáticamente Git creará la rama de seguimiento para la rama remota deseada.
+
+En caso de tener una rama local ya creada y se quiera asignar una nueva rama remota o cambiar el seguimiento por otra rama remota, se utiliza el comando `git branch -u variable-remoto/nueva-rama-remota` (o también se puede usar la opción `--set-upstream-to`).
+
+> [!TIP]
+> Si queremos hacer referencia a la rama ascendente (_upstream_) de una rama de seguimiento, podemos llamarla en los comandos con la abreviatura @{upstream} o @{u} para acortar el nombre `variable-remota/rama-remota`. Por ejemplo, `git branch origin/main` se puede abreviar como `git branch @{u}` y hará la **misma referencia** a `origin/main`.
+
+Para conocer las ramas de seguimiento ya creadas, se utiliza el comando `git branch -vv`. Al ejecutarlo, mostrará un listado de **todas** las ramas de seguimiento que existen de manera local, mostrando para cada una de las ramas el **posicionamiento del puntero** con respecto a la rama remota (si está adelanta, si está atrasada, o si se presentan ambas posiciones) incluyendo la cantidad de commits (o confirmaciones) por las que se desfasa cada posición; por ejemplo:
+
+```
+$ git branch -vv
+  iss20      8a5dfe9 [origin/iss20: ahead 2] agregar nuevas librerías
+  main       1a2b3c4 [origin/main] eliminar código innecesario
+* search-bar e23f21a [feats/search-bar: ahead 3, behind 1] agregar lista de ejemplo
+  testing    532eabd probando nuevas funcionalidades
+```
+
+En este caso, la rama de seguimiento `iss20` tiene 2 commits locales que no se han subido usando `git push`; la rama principal `main` está al día; la rama de nueva funcionalidad `search-bar` está adelantada por 3 commits y está detrás de 1 commit que agregaron a la rama remota, por lo que no se ha realizado una fusión (`merge`); por último, hay una rama `testing` a la que no le está realizando seguimiento a ninguna rama remota.
+
+Este comando (`git branch -vv`) **NO** se conecta a los servidores, simplemente compara las posiciones de los punteros de las ramas con los commits realizados en cada una y las guarda en caché localmente. Para revisar la lista **actualizada** de las posiciones adelantadas y atrasadas de las ramas, primero se debe **actualizar la información** de **todas** las ramas locales de seguimiento con respecto a cada una de sus ramas remotas utilizando el comando `git fetch --all` antes de ejecutar el comando `git branch -vv`.
 
 ---
 
