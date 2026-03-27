@@ -546,7 +546,18 @@ Se puede simplificar este proceso al utilizar el comando `git pull --rebase` en 
 
 Si se quiere que Git utilice `git pull --rebase` cada vez que se ejecuta `git pull`, se configura el parámetro `pull.rebase` utilizando el comando `git config --global pull.rebase true`.
 
-Se puede utilizar `rebase` cuando hay commits que nunca han salido del repositorio local o, si hay un repositorio remoto con commits realizados, cuando **nadie** haya ejecutado el comando `pull` para comenzar a realizar cambios a partir del repositorio remoto. De lo contrario, si se modificaron commits previamente subidos a un repositorio remoto con un `rebase` y ya hay gente trabajando con la versión anterior, se van a presentar los problemas de compatibilidad de commits.
+Se puede utilizar `rebase` cuando hay commits que nunca han salido del repositorio local o, si hay un repositorio remoto con commits previamente subidos, cuando **nadie** haya comenzado a realizar cambios con la **versión previa a ejecutar `rebase`**. De lo contrario, si se modificaron commits previamente subidos a un repositorio remoto con un `rebase` y ya hay gente trabajando con la versión anterior, se van a presentar los problemas de compatibilidad de commits.
+
+> [!NOTE]
+> Es bueno que todos los colaboradores en un proyecto sepan cómo usar `git pull --rebase` para que, en caso de que sucedan estas situaciones, puedan ser solucionadas fácilmente.
+
+### Rebase vs merge
+
+Algunos consideran que es mejor utilizar `merge` para tener registro de **cómo fue el desarrollo del proyecto con el tiempo**, mientras que otros consideran usar mejor `rebase` para que el proyecto muestre los cambios de manera más **ordenada y profesional**, mostrando solo los cambios importantes.
+
+Más que opiniones personales, Git permite manejar diferentes situaciones gracias a estos comandos. Dependiendo de qué cómo se quiera manejar el repositorio o la situación en la que se encuentre, será mejor utilizar una que otra.
+
+Git recomienda usar el `rebase` localmente, pero no recomienda su uso cuando ya hay cambios subidos a un repositorio remoto.
 
 ---
 
