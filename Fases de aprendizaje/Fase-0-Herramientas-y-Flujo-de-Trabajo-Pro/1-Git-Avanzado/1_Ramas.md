@@ -371,6 +371,185 @@ Prácticamente, elimina el puntero del servidor en el repositorio local; el serv
 
 ---
 
+## Comando Rebase
+
+Para incorporar cambios, Git utiliza los comandos `merge` y `rebase`. En esta sección se habla sobre el segundo comando.
+
+### Rebase básico
+
+Realizar un `rebase` significa **aplicar todos los cambios realizados en una rama** en otra rama diferente, de manera que se "sobre escriba" la rama diferente. La estructura básica para usar este comando es la siguiente: `git rebase rama-diferente`.
+
+Para ejecutar este comando, se debe posicionar el puntero `HEAD` sobre la **rama base** que enviará sus cambios a una rama diferente.
+
+Por ejemplo, suponiendo que una rama `db-functions` sea estable y pueda ser utilizada correctamente en la rama principal `main`, se puede realizar un `rebase` para que la rama `main` realice y almacene todos los cambios de la rama `db-functions`. De manera gráfica es similar a lo siguiente:
+
+```mermaid
+gitGraph
+
+checkout main
+commit id: "C1"
+commit id: "C2" tag:"HEAD"
+branch db-functions
+checkout db-functions
+commit id: "C3"
+commit id: "C4"
+```
+
+Esta gráfica representa los cambios realizados en `db-functions` previos a utilizar el comando `rebase`. Si ejecutamos el comando `git checkout db-functions`, moveremos el puntero `HEAD` a la rama `db-functions`, desde la cual se utilizará el comando `rebase`.
+
+```mermaid
+gitGraph
+
+checkout main
+commit id: "C1"
+commit id: "C2"
+branch db-functions
+checkout db-functions
+commit id: "C3"
+commit id: "C4" tag:"HEAD"
+```
+
+Una vez posicionado el puntero `HEAD`, se utiliza el comando `git rebase main` para enviar todos los cambios realizados a la rama principal. Se asemejará al siguiente gráfico.
+
+```mermaid
+%%{init: { 'theme': 'default', 'themeVariables': { 'gitInv0': '#FFFF00' } } }%%
+gitGraph
+
+checkout main
+commit id: "C1"
+commit id: "C2"
+commit id: "C3'" type: HIGHLIGHT
+commit id: "C4'" type: HIGHLIGHT tag: "HEAD" tag:"db-functions"
+```
+
+Ahora, todos los cambios realizados en `db-functions` se sobre escriben sobre la rama principal `main`. Lo único que faltaría hacer es realizar un `merge` para que el puntero de la rama principal se actualice y quede en el último commit realizado de la rama `db-functions` realizando un `fast-forward` (`git merge db-functions`) y eliminar la rama `db-functions` en caso de que no vuelva a ser utilizada.
+
+Utilizar `rebase` permite que el historial de cambios sea más limpio y el resultado final **no difiere** al que resultaría de hacer un `merge` entre las ramas. El historia de cambios al utilizar `rebase` es lineal, por lo que no se reflejará el uso de ramas, aún cuando se utilizaron.
+
+Se utiliza en caso de que un proyecto no requiera guardar ramas adicionales. Por ejemplo, un proyecto en el que se colabora, pero no se es el dueño para mantener la rama adicional. De esta manera, solo es realizar un `rebase` y el dueño del proyecto no tiene que realizar un trabajo de integración, simplemente un `fast-forward` con `merge`.
+
+### Casos de uso de rebase
+
+En algunos casos, existirán proyectos que manejen ramas secundarias y terciarias. Volviendo a utilizar un ejemplo anterior:
+
+```mermaid
+gitGraph
+
+  commit id: "C1"
+  checkout main
+  commit id: "C2"
+  branch desarrollo
+  checkout desarrollo
+  commit id: "C3"
+  commit id: "C4"
+  commit id: "C5"
+  branch tema
+  checkout tema
+  commit id: "C6"
+  commit id: "C7" tag:"HEAD"
+```
+
+En este caso, se supone que el `tema` que se está desarrollando está listo para ser agregado a la rama principal, pero la rama de `desarrollo` aún necesita ser revisado y probado para agregar los cambios a la rama `main`. Si se quieren agregar los cambios realizados en la rama `tema` a la rama principal `main`, se puede utilizar el comando rebase junto a la opción `--onto` con la estructura `git rebase --onto rama-final ramas-intermedias rama-rebase`
+
+```bash
+git rebase --onto main desarrollo tema
+```
+
+En este caso, se le dice a Git que realice un `rebase` de la rama `tema`, perteneciente a la rama `desarrollo`,  a la rama principal `main`. Al ejecutarlo quedará de la siguiente manera:
+
+```mermaid
+%%{init: { 'theme': 'default', 'themeVariables': { 'gitInv0': '#99E600' } } }%%
+gitGraph
+
+  checkout main
+  commit id: "C1"
+  commit id: "C2"
+  branch desarrollo
+  checkout desarrollo
+  commit id: "C3"
+  commit id: "C4"
+  commit id: "C5"
+  checkout main
+  commit id: "C6'" type: HIGHLIGHT
+  commit id: "C7'" type: HIGHLIGHT tag:"Tema" tag: "HEAD"
+```
+
+Con esto, la rama principal quedará con los cambios realizados en la rama `tema` y la rama de `desarrollo` puede continuar sus cambios sin problemas. Hay que **recordar** realizar un **merge** en la rama principal `main` con respecto a la rama que se realizó su `rebase` para actualizar el puntero con un _fast-forward_. Para este caso, sería el siguiente comando:
+
+```bash
+git checkout main
+git merge tema
+```
+
+Ahora, suponiendo que la rama `desarrollo` está listo para aplicar sus cambios a la rama `main`. En este caso, no es necesario agregar alguna rama intermedia en el comando, así que se ejecutará así: `git rebase main desarrollo`. En este caso, Git al ejecutar este comando hace el checkout **implícitamente**, por lo que no es necesario hacerlo para pasar el puntero `HEAD` a la rama `desarrollo`. Al ejecutar el comando, los cambios aplicados en la rama `desarrollo` se colocarán **después** de los cambios realizados con `rebase` a la rama `tema`, quedando de la siguiente manera el gráfico:
+
+```mermaid
+%%{init: { 'theme': 'default', 'themeVariables': { 'gitInv0': '#99E600' } } }%%
+gitGraph
+
+  checkout main
+  commit id: "C1"
+  commit id: "C2"
+  checkout main
+  commit id: "C6'" type: HIGHLIGHT
+  commit id: "C7'" type: HIGHLIGHT tag:"tema" tag: "HEAD"
+  commit id: "C3'" type: HIGHLIGHT
+  commit id: "C4'" type: HIGHLIGHT
+  commit id: "C5'" type: HIGHLIGHT tag: "desarrollo"
+```
+
+Una vez realizado esto, se realiza un _fast-forward_ con el comando `merge` al puntero de la rama a la que le hicimos `rebase`:
+
+```bash
+git checkout main
+git merge desarrollo
+```
+
+De esta manera, el puntero principal queda posicionado en el **último commit realizado** y se pueden realizar más cambios en la rama principal `main` (o crear más ramas que agregarán más funcionalidad). Ya que las ramas que se utilizaron no se volverán a utilizar, se pueden eliminar con el comando `git branch -d`:
+
+```
+git branch -d tema
+git branch -d desarrollo
+```
+
+### Peligros al usar rebase
+
+El único problema de utilizar **rebase** es que **no debe usarse en commits que existen fuera del repositorio local y que puedan tener trabajo de colaboradores**. Esto sucede debido a que, aunque Git toma todos los cambios y los aplica a una rama en específico, **debe crear nuevas confirmaciones (_commits_) para realizar estos cambios en la rama**.
+
+Por ejemplo, si se realizan cambios y se suben a un repositorio (realizando un `push`), los colaboradores deben ejecutar un `pull` para agregar esos cambios a sus repositorios de trabajo. Si, después de realizar eso, se realiza un `rebase` y se vuelve a subir con `push`, los colaboradores **deben volver a realizar un `pull`** y es muy probable que el código **haya quedado duplicado** en 2 diferentes formas: como `rebase` y como cambios de una rama.
+
+Si antes de realizar el `rebase` se hizo un `merge`, se subió al repositorio remoto y luego se ejecutó el `rebase` (después de ejecutar un `git push --force`), entonces el repositorio remoto tendrá **tanto los cambios como `merge` como los cambios realizados con `rebase`**. De esta manera, pueden existir varios commits que realizan **los mismo cambios**, pero realizados de **diferentes maneras**, lo que puede ser conflictivo para la organización del proyecto en el repositorio.
+
+Si en este estado del repositorio se ejecuta un `git log`, mostrará que habrán commits realizados **a la misma hora** por el **mismo usuario** y con el **mismo mensaje**. Además, esto hace que se **vuelva a subir commits** que el equipo probablemente no necesita ni se requiera debido a que por lo mismo se realizó un `rebase`.
+
+#### Rebase sobre rebase (casos avanzados)
+
+Para estas ocasiones, Git cuenta con herramientas para solucionarlo. Primero que nada, se deben identificar los cambios que fueron realizados por la persona afectada y los cambios que realizaron el equipo.
+
+Para ello, Git cuenta con un id específico para cada commit basado en el parche realizado. Se le llama _patch-id_.
+
+Si se descarga el trabajo que ha sido sobre escrito y se le ejecuta el comando `rebase` sobre el trabajo de otros colaboradores, Git a menudo podrá distinguir el trabajo de la persona afectada y los cambios realizados por el equipo.
+
+De manera que, si se llega al punto en el que se tengan **varias versiones de los mismos commits**, en lugar de utilizar un `merge` es mejor realizar un `rebase` entre las ramas con **los mismos cambios almacenados**. Al hacerlo Git determinará lo siguiente:
+
+- El trabajo que es único en la rama de la persona afectada.
+- Los commits que no sean _commit merge_.
+- Los commits que no han sido reescritos (o que sean **iguales**) en la rama objetivo del rebase.
+- Si encuentra commits con la misma información de cambios, los combinará y moverá los demás cambios (que **no sean _commit merge_**) después del commit final del **primer `rebase`**.
+
+Básicamente, buscará los commits que tengan los **mismos cambios**, escogerá el commit generado por un `rebase`, luego buscará los commits que no han sido reescritos, que no sean _commit merge_ y que sean propios de la persona afectada, y los organizará en una misma rama, de manera que la información no se pierda y quede organizada.
+
+> [!NOTE]
+> Éste metodo funcionará únicamente si Git encuentra dos o más commits con un **_patch-id_ muy similar** entre dichos commits. Si no logra encontrarlos, el ejecutar `rebase` no funcionará y creará otro commit **parecido a los commits duplicados que busca** (y probablemente falle).
+
+Se puede simplificar este proceso al utilizar el comando `git pull --rebase` en lugar de un `git pull` normal. También se puede hacer manualmente de manera secuencial utilizando `git fetch` seguido de `git rebase variable-remota/rama-afectada-rebase`, para que Git **organice e importe** la versión ordenada de la rama remota y reemplace la rama local que esté afectada.
+
+Si se quiere que Git utilice `git pull --rebase` cada vez que se ejecuta `git pull`, se configura el parámetro `pull.rebase` utilizando el comando `git config --global pull.rebase true`.
+
+Se puede utilizar `rebase` cuando hay commits que nunca han salido del repositorio local o, si hay un repositorio remoto con commits realizados, cuando **nadie** haya ejecutado el comando `pull` para comenzar a realizar cambios a partir del repositorio remoto. De lo contrario, si se modificaron commits previamente subidos a un repositorio remoto con un `rebase` y ya hay gente trabajando con la versión anterior, se van a presentar los problemas de compatibilidad de commits.
+
+---
+
 ## Referencias:
 
 1. [Git - Branches in a Nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
@@ -378,6 +557,7 @@ Prácticamente, elimina el puntero del servidor en el repositorio local; el serv
 3. [Git - Branch Management](https://git-scm.com/book/en/v2/Git-Branching-Branch-Management)
 4. [Git - Branching Workflows](https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows)
 5. [Git - Remote Branches](https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches)
+6. [Git - Branching Rebasing](https://git-scm.com/book/en/v2/Git-Branching-Rebasing)
 
 [^1]: Según la documentación oficial de Git: [Git - Remote Branches](https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches)
 
