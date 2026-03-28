@@ -561,6 +561,103 @@ Git recomienda usar el `rebase` localmente, pero no recomienda su uso cuando ya 
 
 ---
 
+## Ramas en GitHub
+
+GitHub, siendo un servidor que guarda repositorios remotos, permite la creación de ramas para separar el código principal con el desarrollo experimental.
+
+Al igual que Git, cada repositorio tiene su rama principal, de la cual, se pueden crear ramas adicionales a partir de ésta y las cuales también pueden crear ramas terciarias.
+
+GitHub tiene funcionalidades adicionales con las ramas de Git. Por ejemplo, pueden ser creadas **directamente en la página web** utilizando la interfaz gráfica o se pueden subir proyectos con **GitHub Pages** (para revisar más al respecto de sobre GitHub Pages, haz click [aquí](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)).
+
+Cada repositorio tiene diferentes **permisos** que pueden ser otorgados por los administradores a los diferentes colaboradores. Para poder crear una rama, abrir un _pull request_ o eliminar y restaurar ramas en un _pull request_ se requieren permisos de escritura en el repositorio al que se quieran realizar los cambios (más información de los permisos de acceso en [este link](https://docs.github.com/en/get-started/learning-about-github/access-permissions-on-github))
+
+> [!NOTE]
+> Los **_pull requests_**, en resumen, son solicitudes de colaboradores para realizar un `merge` a una rama de un repositorio y agregar código al proyecto (se deben revisar minuciosamente debido a que **puede contener contenido dañino** para el proyecto).
+
+### Sobre la rama principal
+
+Cuando se crean proyectos (o se suben proyectos existentes a GitHub) siempre se creará 1 única rama, que será la rama principal del proyecto; será la rama que se mostrará cuando alguien visite el repositorio del proyecto. Además, será la rama inicial que usará Git cuando alguien quiera clonar el repositorio. Si no se especifica una rama diferente que reciba los _pull request_, la rama principal será la que reciba todos los _pull request_ solicitados.
+
+Por defecto, GitHub nombrará la rama principal de los repositorios como `main`.
+
+También se puede **cambiar la rama principal** de repositorios existentes a otras ramas. Para más información de esta funcionalidad, revisa [este enlace](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch).
+
+#### Cambio de nombre predeterminado de la rama principal
+
+GitHub permite **configurar el nombre por defecto** de las ramas principales de nuevos repositorios. Para hacerlo, se deben seguir los siguientes pasos:
+
+1. En cualquier página oficial de GitHub, se hace clic en la imagen de perfil del usuario; luego, se selecciona el botón **configuración** (o **_settings_**) que tiene el símbolo de un engranaje.
+
+2. En la sección de "Codificación, planeación y automatización" (o _Code, planning, and automation_) de la barra lateral, se selecciona la opción **repositorios** (_repositories_), la cual cuenta con un símbolo de un libro con un marca páginas.
+
+3. Luego, en la caja de texto que hay en la sección **Rama predeterminada del repositorio** (**_Repository default branch_**) se coloca el nuevo nombre de la rama principal que tendrán los nuevos repositorios de ahora en adelante.
+
+4. Se hace clic en **actualizar** (**_update_**) para guardar el nuevo nombre.
+
+De esta manera, cualquier repositorio creado después de estos cambios tendrá el nuevo nombre asignado (puede ser cualquiera `principal`, `master`, `default` , etc.).
+
+### Creación de ramas en GitHub
+
+GitHub permite crear y eliminar ramas **directamente desde la página oficial de GitHub**. Es necesario tener en cuenta que, para realizar estas acciones, se necesita **tener acceso** al comando **`push`** en el directorio que se esté modificando.
+
+#### Creando una rama con la vista de ramas en GitHub
+
+GitHub
+
+### Trabajando con ramas
+
+Cuando se termina de realizar un trabajo, se puede crear un **_pull request_** para solicitar la fusión de la rama secundaria (rama _head_) con la rama padre (rama _base_).
+
+Una vez realizada la fusión (`merge`) o el cierre de un _pull request_, se puede **borrar** la rama secundaria asociada al _pull request_ en caso de que no sea necesaria volver a utilizarla. Para esto se necesita el **permiso de escritura** en el repositorio al que se le eliminarán ramas. **NO** se pueden eliminar ramas que están asociadas directamente con _pull requests abiertos_ (sin solucionar).
+
+Sí se elimina una rama secundaria luego de que se fusionara su _pull request_, GitHub buscará automáticamente todos los _pull requests_ abiertos que existan en las ramas terciarias y cambiará su rama padre (_base branch_) **original** por la **rama padre de la rama secundaria** (básicamente, redirecciona las solicitudes de _pull requests_ que aún no se han solucionado a la rama padre que fusionó (`merge`) la rama secundaria). Por ejemplo:
+
+```mermaid
+gitGraph
+
+checkout main
+commit
+branch secundaria
+commit
+branch terciaria
+commit
+checkout terciaria
+commit type:HIGHLIGHT tag:"PR"
+checkout secundaria
+merge terciaria type:REVERSE
+checkout secundaria
+commit type:HIGHLIGHT tag:"PR"
+checkout main
+merge secundaria type:REVERSE
+```
+
+Suponiendo esta situación en la que las ramas `secundaria` y `terciaria` tienen un _pull request_ abierto cada una. Para el ejemplo, se supondrá que el _pull request_ de la rama `secundaria` será aceptado y se eliminará la rama debido a que no se seguirá utilizando. Como la rama `secundaria` fue eliminada, el _pull request_ abierto de la rama `terciaria` será redireccionado a la rama `main` debido a que era la **rama padre (_base branch_)** de la rama `secundaria`, quedando de la siguiente manera:
+
+```mermaid
+gitGraph
+ %%{init: {'themeVariables': { 'git1': '#efefef'}}}%%
+
+checkout main
+commit
+branch secundaria
+commit
+branch terciaria
+commit
+checkout terciaria
+checkout secundaria
+commit type:HIGHLIGHT tag:"PR"
+checkout main
+merge secundaria
+checkout terciaria
+commit type:HIGHLIGHT tag:"PR"
+checkout main
+merge terciaria type:REVERSE
+```
+
+Con esto, GitHub permite mantener los _pull requests_ que aún no se resuelvan, de ramas eliminadas, para poder ser revisadas por el equipo y aprobar o cerrar la solicitud, según sea el caso.
+
+---
+
 ## Referencias:
 
 1. [Git - Branches in a Nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
@@ -569,6 +666,9 @@ Git recomienda usar el `rebase` localmente, pero no recomienda su uso cuando ya 
 4. [Git - Branching Workflows](https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows)
 5. [Git - Remote Branches](https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches)
 6. [Git - Branching Rebasing](https://git-scm.com/book/en/v2/Git-Branching-Rebasing)
+7. [GitHub - About branches](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches#working-with-protected-branches)
+8. [GitHub - Creating and deleting branches within your repository](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-and-deleting-branches-within-your-repository)
+9. [GitHub - Changing the default branch](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch)
 
 [^1]: Según la documentación oficial de Git: [Git - Remote Branches](https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches)
 
