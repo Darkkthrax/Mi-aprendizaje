@@ -656,6 +656,16 @@ merge terciaria type:REVERSE
 
 Con esto, GitHub permite mantener los _pull requests_ que aún no se resuelvan, de ramas eliminadas, para poder ser revisadas por el equipo y aprobar o cerrar la solicitud, según sea el caso.
 
+### Trabajar con ramas protegidas
+
+Son ramas con protecciones adicionales (agregadas por los administradores de un repositorio o algunos roles con el permiso de **_editar reglas del repositorio_**). Al trabajar con una rama protegida, no se puede **eliminar la rama** o **forzar un _push_** en la rama. Además, los administradores pueden administrar múltiples permisos de acceso para que los colaboradores realicen un flujo de trabajo específico previamente a realizar un `merge` sobre la rama.
+
+> [!NOTE]
+> **Nota incluida en GitHub:**
+> El o los administradores de un repositorio **pueden** fusionar (realizar `merge`) a cualquier cambio de algún _pull request_ a la rama protegida aún si no cumple las condiciones para ser aceptado (a no ser que las reglas incluyan al administrador activando la opción "include administrators").
+
+Para revisar si un _pull request_ puede ser fusionado (`merge`), se debe revisar a la "caja de fusión" (_merge box_) al final de la pestaña de **Conversación** del _pull request_. Para más información al respecto, se puede visitar el siguiente [enlace](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
+
 ---
 
 ## Referencias:
