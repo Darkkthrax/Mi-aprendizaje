@@ -666,6 +666,15 @@ Son ramas con protecciones adicionales (agregadas por los administradores de un 
 
 Para revisar si un _pull request_ puede ser fusionado (`merge`), se debe revisar a la "caja de fusión" (_merge box_) al final de la pestaña de **Conversación** del _pull request_. Para más información al respecto, se puede visitar el siguiente [enlace](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
 
+Cuando se trabaja con una rama está protegida:
+
+- No se pueden eliminar ni forzar _push_ sin los permisos necesarios.
+- Si se activan los chequeos de estado, no se pueden realizar `merge` a los cambios realizados en la rama hasta que se cumplan las **pruebas CI** (Integración Continua, o _Continuous Integration_). Más información en el siguiente link: [chequeos de estado](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks).
+- Si las revisiones de _pull requests_ están activadas en la rama, no se podrán realizar `merge` a los cambios realizados hasta que se complete la política de revisión para los _pull requests_. Más información en el siguiente link: [merge de pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/merging-a-pull-request).
+- Si la revisión de un **dueño de código (_code owner_)** está habilitada en la rama, y un _pull request_ cambia código que tiene un dueño, el dueño es quien debe aprobar el _pull request_ antes de realizar el `merge` a la rama. Para más información, visita el siguiente link: [dueños de código](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners). 
+- Si la **firma (signing)** de commits está activada, no se podrán realizar `push` a los commits que modifiquen la rama si no están **previamente firmados y verificados**. Para más información: [verificación de firmas de commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification) y [ramas protegidas (a profundidad)](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-signed-commits).
+- Si un usuario utiliza el "editor de conflictos" de GitHub para solucionar algún conflicto en la rama protegida, que haya surgido a partir de un _pull request_ perteneciente al mismo usuario que trata de solucionarlo, GitHub ayudará a crear una rama alternativa del mismo _pull request_ para que la solución del conflicto pueda ser fusionado. Más información en: [resolver conflictos de fusión (merge) con GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github).
+
 ---
 
 ## Referencias:
