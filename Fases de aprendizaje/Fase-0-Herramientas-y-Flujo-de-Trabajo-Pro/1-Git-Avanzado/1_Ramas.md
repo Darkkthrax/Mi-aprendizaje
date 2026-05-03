@@ -677,6 +677,14 @@ Cuando se trabaja con una rama está protegida:
 
 ---
 
+## Siguiente Lección
+
+[**Tema 2: Pull Requests**](./2_Pull_Requests.md)
+
+Se verán qué son los Pull Requests, cómo funcionan y para qué sirven al trabajar en equipo utilizando GitHub. Haz clic en el título de la siguiente lección o en este [enlace](./2_Pull_Requests.md) para comenzarlo.
+
+---
+
 ## Referencias:
 
 1. [Git - Branches in a Nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
