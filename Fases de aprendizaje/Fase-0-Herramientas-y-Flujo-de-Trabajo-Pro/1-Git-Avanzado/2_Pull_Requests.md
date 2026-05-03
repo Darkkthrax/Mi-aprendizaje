@@ -82,6 +82,31 @@ Al hacer clic, mostrará los detalles para identificar obstáculos y aprobacione
 
 ---
 
+## Actualizar un Pull Request
+
+Cuando se realizan cambios usando una rama PR, es bueno mantenerla actualizada con los últimos cambios que se realicen (tanto en la misma rama, en caso de trabajar con otros colaboradores, como con la rama base). Dependiendo de dónde se encuentren los cambios, se utilizan diferentes comandos de Git y GitHub CLI.
+
+### Actualizar la misma rama del Pull Request
+
+Para actualizar la misma rama que se utiliza para aplicar los cambios del Pull Request, se utiliza el comando `git pull`, de manera que actualizará los cambios que otros colaboradores han hecho **en la misma rama** (no cuenta la rama base para los cambios).
+
+### Actualizar la rama del Pull Request con los cambios de la rama base
+
+En caso de que la rama base reciba nuevos cambios (ya sea la fusión de Pull Requests de otros colaboradores o cambios de código directamente), se pueden utilizar 2 métodos:
+
+- **Usar `gh pr update-branch`:** Actualiza la rama del PR desde GitHub sin necesidad de realizar un check a la rama directamente de manera local. Se puede especificar la rama a actualizar usando `gh pr update-branch <id-PR>`, por ejemplo, `gh pr update-branch 1354`. GitHub lo realiza automáticamente, pero crea un *merge commit* dentro de la rama del PR. 
+
+> [!TIP]
+> Si no se quiere crear un *merge commit* para tener un historial más limpio, se puede utilizar la bandera `--rebase` para que el commit ancestral (donde se crea la bifurcación entre la rama base y la rama del PR) se actualice al último commit de la rama base, actualizando los cambios de la rama PR. Si Git encuentra conflictos, los mostrará de manera que puedan solucionarse de manera manual.
+ 
+- **Usar `git fetch origin <rama-base>`:** Descarga los cambios de la rama base del PR usando Git de manera local, pero no los aplica. Se puede utilizar sin agregar más parámetros al ubicarse en la rama del PR de manera local con un `checkout`. Se combina con `git merge origin/<rama-base>` o `git rebase origin/<rama-base>` dependiendo de si se quieren fusionar los cambios o añadirlos a la rama del PR para aplicar los cambios.
+
+Si se utiliza `git merge origin/<rama-base>` y hay conflictos, Git marcará los conflictos para resolverlos manualmente (uno tras otro). Luego de resueltos, simplemente se realiza un `git commit` para terminar la fusión.
+
+Si se utiliza `git rebase origin/<rama-base>` y hay conflictos, Git marcará los conflictos para resolverlos manualmente uno a uno. Se debe utilizar el comando `git rebase --continue` para seguir con el siguiente commit. A la hora de subir los cambios es necesario hacerlo mediante el comando `git push --force-with-lease origin <rama-PR>` para evitar conflictos o dañar el trabajo de otros colaboradores en la rama del PR.
+
+---
+
 ## Pull Requests Borrador (Draft Pull Request)
 
 Al crear un PR, se puede escoger hacerlo un PR **borrador**. Son PR que no pueden ser fusionados y los propietarios del código no son solicitados automáticamente para revisarlos. Es útil cuando se quiere compartir un trabajo en proceso (_work-in-progress (WIP)_) sin solicitar formalmente revisiones.
@@ -178,7 +203,7 @@ Dependiendo de cómo se maneje el historial de commits, algunos equipos preferir
 
 Se usa el comando `gh pr merge` y, al ejecutarlo, **creará un merge commit** que fusionará la rama base con la rama "head" del PR. Utilizado para mantener una constancia de **cuándo se ejecuta una fusión de una rama PR a la rama base**.
 
-#### Squash (_Aplastar_)
+#### Squash (*Aplastar*)
 
 Este tipo de fusión hará que **todos los cambios almacenados en los commits** de un PR se **fusionarán en un solo commit** dentro de la rama base. Se utiliza la bandera `--squash` para definir que una fusión será creada como *squash*. Utilizado para **comprimir todos los cambios de una rama PR en 1 solo commit de la rama base**.
 
