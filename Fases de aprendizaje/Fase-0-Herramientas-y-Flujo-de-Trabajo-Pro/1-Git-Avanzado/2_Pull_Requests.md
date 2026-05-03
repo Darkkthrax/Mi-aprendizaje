@@ -213,12 +213,34 @@ Aunque no es una fusión propiamente, muchos equipos prefieren añadir los cambi
 
 ---
 
+## Cerrar un Pull Request
+
+Normalmente, una vez que se termina de discutir sobre los cambios que trae un PR, los colaboradores propietarios de un proyecto deciden si el PR es fusionado (_merge_, como en la sección anterior) o **cerrado sin realizar la fusión**.
+
+Cuando se realiza la fusión, GitHub automáticamente cierra el PR para mantener en orden el repositorio; además, sugiere eliminar la rama del PR para mantener el mínimo de ramas necesarias para un proyecto.
+
+### Pasos para cerrar un Pull Request sin fusionar
+
+Cuando se quiere cerrar un PR abierto (incluidos los _draft PR_) sin fusionar, se siguen los siguientes pasos:
+
+1. En el repositorio perteneciente al PR, se hace clic en el apartado **"Pull Requests"**.
+2. En la lista de PRs, se selecciona la que se quiere **cerrar**.
+3. Abajo de la página del PR, junto a la caja de comentarios, se hace clic en **Close pull request** (cerrar pull request).
+
+Con estos pasos, el PR se cerrará sin fusionar. Adicional a esto, se puede eliminar la rama del PR si no se seguirá trabajando con esta.
+
+> [!TIP]
+> También se pueden cerrar PRs utilizando GitHub CLI. Para hacerlo, se usa el comando `gh pr close <id-PR>`; donde `<id-PR>` es el número de identificación del PR a cerrar.
+
+---
+
 ## Referencias
 
 1. [GitHub - About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
 2. [GitHub - Changing the stage of a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-stage-of-a-pull-request)
 3. [GitHub - Creating a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request?platform=windows&tool=cli)
 4. [GitHub - Merging a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/merging-a-pull-request?tool=cli)
+5. [GitHub - Closing a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/closing-a-pull-request)
 
 ---
 
