@@ -157,11 +157,43 @@ Gracias a estas diferencias, la base de fusión (_merge base_) de las comparacio
 
 ---
 
+## Fusionar un Pull Request (*Merge Pull Request*)
+
+Cuando se realiza una fusión de un PR a la rama base, Git comprueba que no existan conflictos entre los archivos actuales y los cambios entrantes; además, verifica que los chequeos necesarios para hacer un PR se cumplan (en caso de que un repositorio tenga protección de ramas o también puede tener **conjuntos de reglas** o *rulesets*).
+
+Para realizar una fusión simple, se utiliza el comando `gh pr merge` sobre la rama perteneciente al Pull Request. En la terminal aparecerá un menú interactivo que permite configurar cómo se realizará la fusión y el título y la descripción del *merge commit*.
+
+A este comando le podemos agregar el `id` del PR para especificar qué PR fusionaremos, por ejemplo `gh pr merge 1235` fusionará el PR #1235.
+
+El comando también cuenta con la bandera `--delete-branch` para eliminar la rama del PR una vez finalizada la fusión.
+
+> [!NOTE]
+> Como recordatorio, los *draft PR* **no** pueden fusionarse.
+
+### Tipos de Fusiones
+
+Dependiendo de cómo se maneje el historial de commits, algunos equipos preferirán un tipo de fusión por sobre otros.
+
+#### Fusión simple (*Merge*)
+
+Se usa el comando `gh pr merge` y, al ejecutarlo, **creará un merge commit** que fusionará la rama base con la rama "head" del PR. Utilizado para mantener una constancia de **cuándo se ejecuta una fusión de una rama PR a la rama base**.
+
+#### Squash (_Aplastar_)
+
+Este tipo de fusión hará que **todos los cambios almacenados en los commits** de un PR se **fusionarán en un solo commit** dentro de la rama base. Se utiliza la bandera `--squash` para definir que una fusión será creada como *squash*. Utilizado para **comprimir todos los cambios de una rama PR en 1 solo commit de la rama base**.
+
+#### Rebase
+
+Aunque no es una fusión propiamente, muchos equipos prefieren añadir los cambios usando la función de `rebase` de Git. Se utiliza el comando `gh pr merge --rebase` y hace que todos los commits de la rama se añadan a la rama base (sin necesidad de usar un *merge commit*). Utilizado para almacenar **todos los commits de la rama PR en la rama base** y tener constancia de todos los cambios realizados.
+
+---
+
 ## Referencias
 
 1. [GitHub - About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
 2. [GitHub - Changing the stage of a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-stage-of-a-pull-request)
 3. [GitHub - Creating a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request?platform=windows&tool=cli)
+4. [GitHub - Merging a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/merging-a-pull-request?tool=cli)
 
 ---
 
@@ -180,6 +212,9 @@ Gracias a estas diferencias, la base de fusión (_merge base_) de las comparacio
 3. [GitHub - Creating an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/creating-an-issue) **Nota:** Se verá más adelante.
 4. [GitHub - Assigning issues and pull request to other GitHub users](https://docs.github.com/en/issues/tracking-your-work-with-issues/assigning-issues-and-pull-requests-to-other-github-users)
 5. [GitHub - Writing on GitHub](https://docs.github.com/en/get-started/writing-on-github)
+6. [GitHub - About rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
+7. [GitHub - Automatically merging a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request)
+8. [GitHub - Check out pull requests locally](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/checking-out-pull-requests-locally)
 
 ---
 
