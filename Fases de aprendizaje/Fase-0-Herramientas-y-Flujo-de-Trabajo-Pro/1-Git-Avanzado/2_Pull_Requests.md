@@ -6,6 +6,49 @@ Ayuda al trabajo en equipo, revisar errores rápidamente y mantener código de c
 
 ---
 
+## Crear un Pull Request
+
+Se crean a partir de otra rama para que la rama principal de un proyecto quede únicamente con trabajo aprobado y funcional.
+
+> [!NOTE]
+> Cualquiera que tenga acceso a escribir en un repositorio puede crear un Pull Request.
+>
+> En este caso, se explicará cómo crear un PR utilizando **GitHub CLI**. Para revisar otros métodos, se puede revisar a través de [este link](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request?platform=windows&tool=cli).
+
+Si se quiere crear un Pull Request de un repositorio del cual no se tiene permisos de escritura en el repositorio, primero se debe crear un **_fork_** (una copia de cualquier repositorio **público**).
+
+Se puede especificar a qué rama se fusionará el PR cuando se crea (solo funciona con ramas que son diferentes).
+
+También se puede enlazar a un problema (**_issue_**) almacenado en GitHub para solucionarlo y cerrarlo automáticamente cuando se fusione. Para más información, visita [este link](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue).
+
+**Para crear un PR con GitHub CLI:**
+
+> [!NOTE]
+> Antes de utilizar cualquiera de estos comandos, se debe **crear una rama que contendrá los cambios, realizar al menos 1 commit y subir el commit usando el comando `git push` a dicha rama**.
+
+- `gh pr create` para crear un pull request con preguntas interactivas en terminal.
+- `gh pr create --assignee "@username"` para asignar un pull request a un colaborador.
+- `gh pr create --base rama-base --head rama-cambios` para definir la rama base y la rama de cambios del pull request a crear.
+- `gh pr create --title "Título de PR" --body "Descripción de PR"` para definir un título y una descripción al pull request a crear.
+- `gh pr create --draft` para crear un pull request **borrador**.
+- `gh pr create --label "Mi etiqueta" --milestone mi_hito` para agregar una **etiqueta** y un **hito (o fecha límite)** al pull request a crear.
+- `gh pr create --project mi-proyecto` para agregar el pull request a un proyecto específico.
+- `gh pr create --reviewer username,username2 --reviewer organización/equipo` para asignar revisores (tanto usuarios como equipos) al pull request a crear.
+- `gh pr create --web` para crear un pull request usando el navegador web predefinido.
+
+Una vez creado el PR, simplemente se deben añadir los cambios usando commits como si fuera una rama normal de GitHub.
+
+### Cambiar las ramas base y de cambio ("base" y "head")
+
+Por defecto, el PR se crea a partir de la rama base del proyecto (comúnmente la rama `main` ). Al abrir un PR, se pueden cambiar tanto la rama base del proyecto (al que se aplicaran los cambios) como la rama "head" (que almacena los cambios por aplicar).
+
+Al hacer estos cambios, se notificarán a todo aquel que pueda subir cambios al repositorio por medio de un email o en su barra de notificaciones de GitHub. También se actualizarán los archivos y los commits de previsualización con las nuevas ramas.
+
+> [!TIP]
+> Los mantenedores de proyectos ("_maintainers_") pueden crear una plantilla para definir **cómo se deben estructurar los pull request** (así como también se pueden crear plantillas para los problemas o **_issues_**). Para más información, usa [este link](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates).
+
+---
+
 ## Trabajar con Pull Requests
 
 ### Pestaña _"Conversation"_ (Conversación)
@@ -32,7 +75,7 @@ Estos chequeos ayudan a asegurar que los cambios cuenten con los estándares de 
 
 Muestra la diferencia entre los cambios propuestos y el código actual, facilitando visualizar qué cambiará al fusionar el PR.
 
-### _"Merge Status"_ (Estado de Fusión)
+### *"Merge Status"* (Estado de Fusión)
 
 Se muestra en el encabezado de cualquier PR. Se puede ver desde cualquier lugar de la página del PR.
 Al hacer clic, mostrará los detalles para identificar obstáculos y aprobaciones pendientes, permitiendo preparar el PR para ser fusionado.
@@ -118,6 +161,25 @@ Gracias a estas diferencias, la base de fusión (_merge base_) de las comparacio
 
 1. [GitHub - About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
 2. [GitHub - Changing the stage of a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-stage-of-a-pull-request)
+3. [GitHub - Creating a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request?platform=windows&tool=cli)
+
+---
+
+## Documentación Adicional
+
+1. [Ramas (Branches)](./1_Ramas.md)
+2. [GitHub - Creating a pull request from a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork)
+3. [GitHub - About forks](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-forks)
+4. [GitHub - Linking a pull request to a issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue)
+5. [GitHub - About issue and pull request templates](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates)
+
+### Documentación recomendada por GitHub adicional
+
+1. [GitHub - Keeping your pull request in sync with the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch)
+2. [GitHub - Changing the base branch of a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch)
+3. [GitHub - Creating an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/creating-an-issue) **Nota:** Se verá más adelante.
+4. [GitHub - Assigning issues and pull request to other GitHub users](https://docs.github.com/en/issues/tracking-your-work-with-issues/assigning-issues-and-pull-requests-to-other-github-users)
+5. [GitHub - Writing on GitHub](https://docs.github.com/en/get-started/writing-on-github)
 
 ---
 
