@@ -184,6 +184,9 @@ Gracias a estas diferencias, la base de fusión (_merge base_) de las comparacio
 
 ## Fusionar un Pull Request (*Merge Pull Request*)
 
+> [!TIP]
+> Antes de fusionar un Pull Request a una rama, es bueno revisar los cambios que se realizaron. Para ello, se utiliza el comando `gh pr diff <id-PR>`
+
 Cuando se realiza una fusión de un PR a la rama base, Git comprueba que no existan conflictos entre los archivos actuales y los cambios entrantes; además, verifica que los chequeos necesarios para hacer un PR se cumplan (en caso de que un repositorio tenga protección de ramas o también puede tener **conjuntos de reglas** o *rulesets*).
 
 Para realizar una fusión simple, se utiliza el comando `gh pr merge` sobre la rama perteneciente al Pull Request. En la terminal aparecerá un menú interactivo que permite configurar cómo se realizará la fusión y el título y la descripción del *merge commit*.
