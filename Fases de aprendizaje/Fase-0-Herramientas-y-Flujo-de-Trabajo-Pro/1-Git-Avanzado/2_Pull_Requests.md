@@ -82,6 +82,31 @@ Al hacer clic, mostrará los detalles para identificar obstáculos y aprobacione
 
 ---
 
+## Actualizar un Pull Request
+
+Cuando se realizan cambios usando una rama PR, es bueno mantenerla actualizada con los últimos cambios que se realicen (tanto en la misma rama, en caso de trabajar con otros colaboradores, como con la rama base). Dependiendo de dónde se encuentren los cambios, se utilizan diferentes comandos de Git y GitHub CLI.
+
+### Actualizar la misma rama del Pull Request
+
+Para actualizar la misma rama que se utiliza para aplicar los cambios del Pull Request, se utiliza el comando `git pull`, de manera que actualizará los cambios que otros colaboradores han hecho **en la misma rama** (no cuenta la rama base para los cambios).
+
+### Actualizar la rama del Pull Request con los cambios de la rama base
+
+En caso de que la rama base reciba nuevos cambios (ya sea la fusión de Pull Requests de otros colaboradores o cambios de código directamente), se pueden utilizar 2 métodos:
+
+- **Usar `gh pr update-branch`:** Actualiza la rama del PR desde GitHub sin necesidad de realizar un check a la rama directamente de manera local. Se puede especificar la rama a actualizar usando `gh pr update-branch <id-PR>`, por ejemplo, `gh pr update-branch 1354`. GitHub lo realiza automáticamente, pero crea un *merge commit* dentro de la rama del PR. 
+
+> [!TIP]
+> Si no se quiere crear un *merge commit* para tener un historial más limpio, se puede utilizar la bandera `--rebase` para que el commit ancestral (donde se crea la bifurcación entre la rama base y la rama del PR) se actualice al último commit de la rama base, actualizando los cambios de la rama PR. Si Git encuentra conflictos, los mostrará de manera que puedan solucionarse de manera manual.
+ 
+- **Usar `git fetch origin <rama-base>`:** Descarga los cambios de la rama base del PR usando Git de manera local, pero no los aplica. Se puede utilizar sin agregar más parámetros al ubicarse en la rama del PR de manera local con un `checkout`. Se combina con `git merge origin/<rama-base>` o `git rebase origin/<rama-base>` dependiendo de si se quieren fusionar los cambios o añadirlos a la rama del PR para aplicar los cambios.
+
+Si se utiliza `git merge origin/<rama-base>` y hay conflictos, Git marcará los conflictos para resolverlos manualmente (uno tras otro). Luego de resueltos, simplemente se realiza un `git commit` para terminar la fusión.
+
+Si se utiliza `git rebase origin/<rama-base>` y hay conflictos, Git marcará los conflictos para resolverlos manualmente uno a uno. Se debe utilizar el comando `git rebase --continue` para seguir con el siguiente commit. A la hora de subir los cambios es necesario hacerlo mediante el comando `git push --force-with-lease origin <rama-PR>` para evitar conflictos o dañar el trabajo de otros colaboradores en la rama del PR.
+
+---
+
 ## Pull Requests Borrador (Draft Pull Request)
 
 Al crear un PR, se puede escoger hacerlo un PR **borrador**. Son PR que no pueden ser fusionados y los propietarios del código no son solicitados automáticamente para revisarlos. Es útil cuando se quiere compartir un trabajo en proceso (_work-in-progress (WIP)_) sin solicitar formalmente revisiones.
@@ -157,11 +182,68 @@ Gracias a estas diferencias, la base de fusión (_merge base_) de las comparacio
 
 ---
 
+## Fusionar un Pull Request (*Merge Pull Request*)
+
+> [!TIP]
+> Antes de fusionar un Pull Request a una rama, es bueno revisar los cambios que se realizaron. Para ello, se utiliza el comando `gh pr diff <id-PR>`
+
+Cuando se realiza una fusión de un PR a la rama base, Git comprueba que no existan conflictos entre los archivos actuales y los cambios entrantes; además, verifica que los chequeos necesarios para hacer un PR se cumplan (en caso de que un repositorio tenga protección de ramas o también puede tener **conjuntos de reglas** o *rulesets*).
+
+Para realizar una fusión simple, se utiliza el comando `gh pr merge` sobre la rama perteneciente al Pull Request. En la terminal aparecerá un menú interactivo que permite configurar cómo se realizará la fusión y el título y la descripción del *merge commit*.
+
+A este comando le podemos agregar el `id` del PR para especificar qué PR fusionaremos, por ejemplo `gh pr merge 1235` fusionará el PR #1235.
+
+El comando también cuenta con la bandera `--delete-branch` para eliminar la rama del PR una vez finalizada la fusión.
+
+> [!NOTE]
+> Como recordatorio, los *draft PR* **no** pueden fusionarse.
+
+### Tipos de Fusiones
+
+Dependiendo de cómo se maneje el historial de commits, algunos equipos preferirán un tipo de fusión por sobre otros.
+
+#### Fusión simple (*Merge*)
+
+Se usa el comando `gh pr merge` y, al ejecutarlo, **creará un merge commit** que fusionará la rama base con la rama "head" del PR. Utilizado para mantener una constancia de **cuándo se ejecuta una fusión de una rama PR a la rama base**.
+
+#### Squash (*Aplastar*)
+
+Este tipo de fusión hará que **todos los cambios almacenados en los commits** de un PR se **fusionarán en un solo commit** dentro de la rama base. Se utiliza la bandera `--squash` para definir que una fusión será creada como *squash*. Utilizado para **comprimir todos los cambios de una rama PR en 1 solo commit de la rama base**.
+
+#### Rebase
+
+Aunque no es una fusión propiamente, muchos equipos prefieren añadir los cambios usando la función de `rebase` de Git. Se utiliza el comando `gh pr merge --rebase` y hace que todos los commits de la rama se añadan a la rama base (sin necesidad de usar un *merge commit*). Utilizado para almacenar **todos los commits de la rama PR en la rama base** y tener constancia de todos los cambios realizados.
+
+---
+
+## Cerrar un Pull Request
+
+Normalmente, una vez que se termina de discutir sobre los cambios que trae un PR, los colaboradores propietarios de un proyecto deciden si el PR es fusionado (_merge_, como en la sección anterior) o **cerrado sin realizar la fusión**.
+
+Cuando se realiza la fusión, GitHub automáticamente cierra el PR para mantener en orden el repositorio; además, sugiere eliminar la rama del PR para mantener el mínimo de ramas necesarias para un proyecto.
+
+### Pasos para cerrar un Pull Request sin fusionar
+
+Cuando se quiere cerrar un PR abierto (incluidos los _draft PR_) sin fusionar, se siguen los siguientes pasos:
+
+1. En el repositorio perteneciente al PR, se hace clic en el apartado **"Pull Requests"**.
+2. En la lista de PRs, se selecciona la que se quiere **cerrar**.
+3. Abajo de la página del PR, junto a la caja de comentarios, se hace clic en **Close pull request** (cerrar pull request).
+
+Con estos pasos, el PR se cerrará sin fusionar. Adicional a esto, se puede eliminar la rama del PR si no se seguirá trabajando con esta.
+
+> [!TIP]
+> También se pueden cerrar PRs utilizando GitHub CLI. Para hacerlo, se usa el comando `gh pr close <id-PR>`; donde `<id-PR>` es el número de identificación del PR a cerrar.
+
+---
+
 ## Referencias
 
 1. [GitHub - About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
 2. [GitHub - Changing the stage of a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-stage-of-a-pull-request)
 3. [GitHub - Creating a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request?platform=windows&tool=cli)
+4. [GitHub - Merging a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/merging-a-pull-request?tool=cli)
+5. [GitHub - Closing a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/closing-a-pull-request)
 
 ---
 
@@ -180,6 +262,9 @@ Gracias a estas diferencias, la base de fusión (_merge base_) de las comparacio
 3. [GitHub - Creating an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/creating-an-issue) **Nota:** Se verá más adelante.
 4. [GitHub - Assigning issues and pull request to other GitHub users](https://docs.github.com/en/issues/tracking-your-work-with-issues/assigning-issues-and-pull-requests-to-other-github-users)
 5. [GitHub - Writing on GitHub](https://docs.github.com/en/get-started/writing-on-github)
+6. [GitHub - About rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
+7. [GitHub - Automatically merging a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request)
+8. [GitHub - Check out pull requests locally](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/checking-out-pull-requests-locally)
 
 ---
 
