@@ -15,7 +15,7 @@ Si el conflicto se presenta de manera **local**, Git no permitirá subir los cam
 Para resolver manualmente los conflictos, se cuentan con 3 maneras principales:
 
 - **Usar GitHub:** Se utiliza cuando el conflicto son **diferentes cambios en la misma línea de código de un mismo archivo** en diferentes ramas. Estos conflictos se pueden solucionar mediante el **editor de conflictos** incorporado en la página web de GitHub. Para ver un paso a paso, visita [este enlace](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github).
-- **Usar la línea de comandos:** Se utiliza para prácticamente **cualquier conflicto que se presente**, no está limitado a uno o varios conflictos puntuales. Para solucionarlos, se trabaja con una copia local de repositorio y se realizan los cambios manualmente antes de crear y subir (hacer _push_) un nuevo commit que permita resolver los conflictos. Para ver un paso a paso de este método, visita [este enlace](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line).
+- **Usar la línea de comandos:** Para este ejemplo, cambiaré la línea para que de un error que resolveré en la terminal.
 - **Usar GitHub Copilot:** Para quienes cuentan con GitHub Copilot, se pueden resolver utilizando el botón **_Fix with Copilot_** que aparecerá junto a la caja de fusión (_merge box_) para que Copilot resuelva los conflictos automáticamente, de manera que pueda pasar los filtros de _builds_, _tests_ y _linters_.
 
 ---
