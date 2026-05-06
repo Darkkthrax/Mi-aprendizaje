@@ -44,7 +44,7 @@ apt-get install git-flow
 ```
 
 **MacOS:**
-1
+
 ```bash
 brew install git-flow-avh
 ```
@@ -64,27 +64,72 @@ Al utilizar Git Flow, todos los cambios se realizarán en ramas que **represente
 
 Para iniciar un proyecto usando Git Flow, se utiliza el comando `git flow init`, que ayudará a configurar las ramas y las etiquetas que se utilizarán en el flujo de trabajo del proyecto. Luego de configurar el proyecto, Git Flow creará las ramas `main` y `develop`, y automáticamente cambiará la posición del puntero "HEAD" a la rama `develop` para almacenar los cambios directamente en esta rama.
 
+En caso de que las ramas `main` y `develop` ya existan, Git Flow simplemente las adoptará y seguirá trabajando los cambios desde las ramas existentes.
+
 ### Ramas de Git Flow
 
 Git Flow maneja 4 ramas principales para organizar y ordenar los cambios en un proyecto, los cuales son: `feature`, `hotfix`, `bugfix` y `release`. Cada uno funciona como una **categoría de cambios**.
-
-Para iniciar cualquier rama, se usa el comando `git flow <categoría-rama> start <nombre-cambio>`, donde `<categoría-rama>` es uno de los tipos de rama, y `<nombre-cambio>` es el nombre del cambio que se aplicará. Por ejemplo, `git flow feature start products/new-database`.
 
 Al usar el comando de inicio, Git Flow creará una rama con la siguiente estructura: `<categoría-rama>/<nombre-cambio>`; con el ejemplo, quedaría de la siguiente manera: `feature/products/new-database`. Éste será el nombre de la rama que se creará en Git de manera local. Además de crear la rama automáticamente, también cambiará la posición del puntero "HEAD" a la rama recién creada.
 
 #### Rama `feature`
 
-Se utiliza para almacenar **nuevas funcionalidades**. Agrega nuevas funcionalidades al desarrollo, pueden ser nuevos archivos, nuevas funciones del código, documentación, entre otros. Cuando se termina de trabajar una nueva función, se utiliza el comando `git flow feature finish <nombre-cambio>` para abrir un PR a la rama `develop`.
+Se utiliza para almacenar **nuevas funcionalidades**. Agrega nuevas funcionalidades al desarrollo, pueden ser nuevos archivos, nuevas funciones del código, documentación, entre otros.
+
+Para comenzar una rama de `feature`, se utiliza el comando `git flow feature start <nombre-cambio>`.
+
+Si se quiere revisar todas las ramas `feature` existentes, se ejecuta `git flow feature`.
+
+Cuando se termina de trabajar una nueva función, se utiliza el comando `git flow feature finish <nombre-cambio>` para incorporar los cambios a la rama `develop` (si se maneja en remoto, permitirá crear un PR  a la rama `develop` en GitHub).
 
 #### Rama `hotfix`
 
-Se utiliza para almacenar **cambios urgentes**. Almacena los cambios de alta prioridad (y que son de último momento) para corregir errores críticos y que deben ser corregidos rápidamente. Es una rama que se comunica directamente con la rama `main` para solucionar y subir directamente los errores que necesiten ser corregidos rápidamente. 
+Se utiliza para las **correcciones urgentes**. Almacena los cambios de alta prioridad (y que son de último momento) para corregir errores críticos y que deben ser corregidos rápidamente. Es una rama que se comunica directamente con las ramas `main` y `develop` para solucionar y subir directamente los errores que necesiten ser corregidos de manera oportuna. Cada que se aplica un cambio en esta rama, la etiqueta de versión **debe ser actualizada**. 
+
+Para iniciar a corregir código con una rama `hotfix`, se utiliza el comando `git flow hotfix start <version>`, donde `<version>` será la **nueva versión** para la etiqueta de versionamiento.
+
+Cuando se termina una corrección de `hotfix`, se utiliza el comando `git flow hotfix finish <version>`. Automáticamente aplica los cambios en la rama `main` y `develop`, crea la nueva etiqueta con la nueva versión y también elimina la rama localmente.
+
+#### Rama `bugfix`
+
+Se utiliza para las **correcciones menores**. Esta rama almacena correcciones menores del proyecto (parches) de cualquier tipo. Se comunica con las ramas `develop` y `release`. A diferencia de `hotfix`, esta rama es utilizada para correcciones **planeadas**, bugs que no son críticos o que son menores, y que no rompen la aplicación en caso de suceder. 
+
+Para iniciar a crear cambios con una rama `bugfix`, se utiliza el comando `git flow bugfix start <nombre-cambio>`
+
+Para finalizar la rama y fusionar cambios, se utiliza `git flow bugfix finish <nombre-cambio>`. 
+
+#### Rama `release`
+
+Se utiliza para almacenar los cambios **previos a una publicación** de código sobre la rama `main`. Es una bifurcación de la rama `develop`, usada para organizar los cambios de una **nueva versión de publicación**.
+
+Para iniciar una nueva rama le lanzamiento, se utiliza el comando `git flow release start <version>`, donde `<version>` es el **número de versión del código**, por ejemplo, `0.1.0`, `1.0.0` o `0.0.1`.
+
+Una vez que se quiera terminar de usar la rama y se realice la publicación, se utilizará el comando `git flow release finish '<version>'`. Al ejecutarlo, actualizará los cambios en las ramas `main` y `develop` para mantener las actualizaciones consistentes en ambas ramas.
+
+> [!NOTE]
+> Cuando se crea alguna de las ramas de Git Flow, es importante que **no** tenga separaciones como organización. Por ejemplo, `tema/sub-tema/archivo`, este nombre podría hacer que Git Flow **no detecte la rama**, por lo que no podrían ejecutarse los comandos de finalización.
+> 
+> Este flujo de trabajo sirve tanto de manera **local** como de manera **remota**. Por lo general, si se trabaja solo, es mejor solo mantener actualizado el repositorio remoto por medio de `main` y `develop`; pero si se trabaja en equipo, lo mejor es **actualizar y subir todas las ramas** en las que se trabajen a la rama remota para mantener **trazabilidad, gestión de código y mejor orden**.
+
+> [!TIP]
+> Para cambiar entre las distintas ramas con las que cuenta Git Flow, simplemente se utiliza el comando `git checkout <nombre-rama>`.
+> 
+> Para agregar ramas al repositorio remotos, se utiliza el siguiente comando: `git flow <tipo-rama> publish <nombre-cambio>`, por ejemplo, `git flow feature publish new-browser`. De igual manera, se puede agregar la bandera `-p` para hacer un _push_ a la rama remota en GitHub cuando se finaliza una rama con `finish`, de la siguiente manera: `git flow <tipo-rama> finish -p <nombre-cambio>`.
 
 ---
 
 ## Referencias
 
 1. [Atlassian - Flujo de trabajo de Gitflow](https://www.atlassian.com/es/git/tutorials/comparing-workflows/gitflow-workflow).
+2. [ejpmac.net - About my Git workflow](https://ejpcmac.net/blog/about-my-git-workflow/)
+
+---
+
+## Documentación Adicional
+
+1. [Atlassian - Desarrollo basado en troncos](https://www.atlassian.com/es/continuous-delivery/continuous-integration/trunk-based-development)
+2. [Atlassian - Flujo de trabajo de ramas de función en Git](https://www.atlassian.com/es/git/tutorials/comparing-workflows/feature-branch-workflow)
+3. [Atlassian - Flujo de trabajo de bifurcación](https://www.atlassian.com/es/git/tutorials/comparing-workflows/forking-workflow)
 
 ---
 
