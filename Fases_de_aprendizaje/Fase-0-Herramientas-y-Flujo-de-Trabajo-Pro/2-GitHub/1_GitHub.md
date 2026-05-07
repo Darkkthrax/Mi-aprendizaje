@@ -28,11 +28,52 @@ Son repositorios a los que solo **personas autorizadas** pueden revisar y colabo
 
 Por lo general, son repositorios de aplicaciones privadas de empresas, las cuales permiten gestionar dichas aplicaciones por un equipo de desarrollo definido dentro de la propia empresa (o, en ocasiones, gestionadas por una empresa tercera con la que tengan un contrato de servicios).
 
+### README.md
+
+Son archivos de documentación propios de cada repositorio de GitHub. Actualmente cada repositorio **debe** tener un archivo README.md para explicar la funcionalidad, estructura, instalación y uso de la aplicación que contiene. 
+
+Son importantes porque permiten a los nuevos desarrolladores o colaboradores del repositorio comprender el objetivo, la finalidad, el alcance y los detalles técnicos de la aplicación que modificarán.
+
+Estos archivos están escritos mediante **_Markdown_**, un lenguaje de marcado ligero para documentar fácilmente de manera legible. Cuenta con muchas utilidades como permitir la documentación de **links externos**, crear **tablas**, adjuntar **imágenes**, incluso **incrustar código**. Como ejemplo, este mismo documento está redactado en **Markdown**.
+
+
+Por lo general, los archivos README contienen la siguiente información:
+
+- ¿Qué hace el proyecto?
+- ¿Por qué el proyecto es útil?
+- ¿Cómo los usuarios pueden empezar con el proyecto?
+- ¿Dónde pueden los usuarios consultar por información?
+- ¿Quién mantiene y contribuye al proyecto?
+
+Una estructura básica que podría usarse es la siguiente:
+
+- Título y breve resumen del proyecto.
+- Descripción más específica.
+- Funcionalidades.
+- Tecnologías utilizadas.
+- Instalación.
+- Estructura del proyecto.
+- Estado del proyecto (si aún está en desarrollo o si ya está completo).
+- Adicional: Autores y colaboradores.
+
+Además, GitHub creará automáticamente una **tabla de contenidos** para que sea más cómodo revisar la información (se encuentra arriba a la derecha en la sección "README" de la página web de cualquier repositorio).
+
+> [!NOTE]
+> Como dato extra, si un usuario crea un repositorio con su **mismo nombre de usuario** y agrega un archivo README, dicho archivo README será mostrado en la página del perfil de dicho usuario. Como ejemplo, puedes visitar [mi perfil de GitHub](https://github.com/darkkthrax) y verás un apartado en primera posición que será mi propio README.
+
 ---
 
 ## Referencias
 
 1. [GitHub - About repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories)
+2. [GitHub - About the repository README file](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
+
+---
+
+## Documentación Adicional
+
+1. [GitHub - About writing and formatting on GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/about-writing-and-formatting-on-github)
+2. [Markdown Guide](https://www.markdownguide.org/)
 
 ---
 
