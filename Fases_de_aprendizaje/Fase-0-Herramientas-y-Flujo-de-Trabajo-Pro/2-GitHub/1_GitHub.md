@@ -61,12 +61,30 @@ Además, GitHub creará automáticamente una **tabla de contenidos** para que se
 > [!NOTE]
 > Como dato extra, si un usuario crea un repositorio con su **mismo nombre de usuario** y agrega un archivo README, dicho archivo README será mostrado en la página del perfil de dicho usuario. Como ejemplo, puedes visitar [mi perfil de GitHub](https://github.com/darkkthrax) y verás un apartado en primera posición que será mi propio README.
 
----
+### Issues
+
+Es un apartado de los repositorios que permite crear y trazar **discusiones sobre diferentes temas** que aportan a la mejora de la aplicación. Sirve para crear discusiones sobre **nuevas ideas**, **nuevas funcionalidades**, **feedbacks (_opiniones_ o _retroalimentaciones_)**, **tareas**, **trabajo**, **bugs o errores**, prácticamente se pueden abrir discusiones de cualquier tema.
+
+Es muy importante y útil porque permite la comunicación constante con el equipo, la asignación de tareas y trabajos a ser realizados y la trazabilidad de los temas discutidos. Permite organizar las ideas y son ampliamente utilizados para categorizar Pull Requests, y pueden ser referenciados en comentarios de códigos y de discusiones en los Pull Requests, así como dentro de otros _issues_.
+
+Se pueden crear de múltiples maneras, usando: la página web, GitHub CLI, GitHub Desktop, GraphQL, Rest APIs o GitHub Mobile. Incluso se pueden crear dentro de comentarios de Pull Requests, de otros Issues, al crear sub-issues, a partir de una línea de código o con una consulta URL. Para ver más información, haz clic en [este enlace](https://docs.github.com/en/issues/tracking-your-work-with-issues/creating-an-issue).
+
+Cada _issue_ cuenta con metadatos que permiten asignar información adicional para una mejor organización. La metadata con la que cuenta son: tipo de _issue_, etiqueta (especifica más a detalle la clasificación del _issue_) e hitos (_milestones_, para asignar el progreso del proyecto, ya sea en fase de desarrollo, lanzamiento u objetivos). Además, permiten ser asignados a colaboradores específicos o a equipos de trabajo para que sean responsables de su resolución.
+
+Cuentan con la posibilidad de ser enlazados a un PR mediante la palabra clave **`fixes`** utilizando el símbolo de numeral (`#`) antes del número de issue cuando sea mencionado. Por ejemplo, `fixes #123`.  Se puede enlazar en el título del PR, pero se recomienda hacerlo en la descripción para que se enlacen correctamente; además, el _issue_ se cerrará automáticamente solo si el PR se fusiona a la rama predeterminada del repositorio (generalmente `main` o `master`).
+
+> [!NOTE]
+> También funcionan las palabras clave: `Closes`, `Resolves`, `Fixed`, `Closed` y `Resolved`.
+
+#### Sub-issues
+
+Son sub-tareas de un _issue_ que permiten descomponer la solución o idea que se plantea. GitHub permite crear múltiples _sub-issues_ de manera jerárquica, permitiendo realizar _sub-issues_ de otros _sub-issues_ para descomponer detalladamente los pasos, tareas o requerimientos de un _issue_, según lo que requiera el equipo de trabajo.
 
 ## Referencias
 
 1. [GitHub - About repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories)
 2. [GitHub - About the repository README file](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
+3. [GitHub - About issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues)
 
 ---
 
@@ -74,6 +92,7 @@ Además, GitHub creará automáticamente una **tabla de contenidos** para que se
 
 1. [GitHub - About writing and formatting on GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/about-writing-and-formatting-on-github)
 2. [Markdown Guide](https://www.markdownguide.org/)
+3. [GitHub - Creating an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/creating-an-issue)
 
 ---
 
