@@ -80,11 +80,22 @@ Cuentan con la posibilidad de ser enlazados a un PR mediante la palabra clave **
 
 Son sub-tareas de un _issue_ que permiten descomponer la solución o idea que se plantea. GitHub permite crear múltiples _sub-issues_ de manera jerárquica, permitiendo realizar _sub-issues_ de otros _sub-issues_ para descomponer detalladamente los pasos, tareas o requerimientos de un _issue_, según lo que requiera el equipo de trabajo.
 
+### Proyectos (*Projects*)
+
+Es una herramienta de los repositorios para **planear y mantener la trazabilidad del trabajo**. Es un tablero que funciona como "_roadmap_" para el equipo de trabajo que se actualiza y enlaza con los Pull Requests e Issues del repositorio. Permite gestionar etiquetas, filtrar, agrupar y organizar de diferentes maneras la información de los PRs e Issues; además, cuenta con gráficos, con metadata (para categorizar o asignar información) para tener trazabilidad del trabajo, comparte actualizaciones de estados y automatiza los proyectos.
+
+Cuenta con gran flexibilidad para adaptar la información a las necesidades del equipo de manera personalizada, aún si se utiliza una metodología específica de trabajo.
+
+Cuando se realizan cambios, los proyectos se van **actualizando automáticamente** con la información de los PRs e Issues. Por ejemplo, si se cambia la asignación en un PR, el proyecto lo reflejará automáticamente.
+
+Cuenta con 3 tipos de vistas diferentes que pueden configurarse para la información del proyecto: una **tabla de alta densidad**, para revisar la mayor cantidad de información en poco espacio de manera ordenada; una tabla estilo **Kanban**, donde se ven todos los PRs e Issues con sus asignaciones; o un **roadmap** con **línea de tiempo** para revisar el cronograma planificado de trabajo, por ejemplo, qué PRs e Issues han sido programados, sus fechas de inicio y de entrega. Estas vistas permiten administrar el backlog del equipo, planear lanzamientos, una ruta a seguir dentro del equipo, nuevas características o reuniones para revisar, asignar y arreglar bugs.
+
 ## Referencias
 
 1. [GitHub - About repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories)
 2. [GitHub - About the repository README file](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
 3. [GitHub - About issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues)
+4. [GitHub - About projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects)
 
 ---
 
