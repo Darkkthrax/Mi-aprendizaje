@@ -143,9 +143,11 @@ A continuación, estarán los comandos esenciales para su uso día a día.
 
 ## Referencias
 
-1. [Ionos - Comandos de PowerShell: Los 40 cmdlets más importantes](https://www.ionos.com/es-us/digitalguide/servidores/configuracion/powershell-befehle/).
-2. [netwrix - PowerShell vs CMD: Key Differences, Use Cases, and Benefits](https://netwrix.com/en/resources/blog/powershell-vs-cmd/)
-3. [Microsoft Blog - Table of Basic PowerShell Commands](https://devblogs.microsoft.com/scripting/table-of-basic-powershell-commands/)
+1. [Windows Learn - Windows Commands](https://learn.microsoft.com/es-es/windows-server/administration/windows-commands/windows-commands)
+2. [Windows Learn - ¿Qué es PowerShell?](https://learn.microsoft.com/es-es/powershell/scripting/overview?view=powershell-7.6)
+3. [Ionos - Comandos de PowerShell: Los 40 cmdlets más importantes](https://www.ionos.com/es-us/digitalguide/servidores/configuracion/powershell-befehle/).
+4. [netwrix - PowerShell vs CMD: Key Differences, Use Cases, and Benefits](https://netwrix.com/en/resources/blog/powershell-vs-cmd/)
+5. [Microsoft Blog - Table of Basic PowerShell Commands](https://devblogs.microsoft.com/scripting/table-of-basic-powershell-commands/)
 
 ---
 
