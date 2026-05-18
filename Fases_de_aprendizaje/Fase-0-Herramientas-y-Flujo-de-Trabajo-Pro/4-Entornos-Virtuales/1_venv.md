@@ -46,12 +46,13 @@ Cuenta con múltiples sub comandos, pero se mencionarán los más esenciales:
 - Para instalar un paquete para el usuario actual: `python -m pip install --user <paquete>`
 - Para instalar un paquete con una versión diferente de Python en **Bash**: `python<versión> -m pip install <paquete>` (Por ejemplo, `python3.12 -m pip install pandas`)
 - Para instalar un paquete con una versión diferente de Python en **Windows**: `py -<version> -m pip install <paquete>` (Por ejemplo, `py -3 -m pip install pandas`)
-- Para **desinstalar** paquetes: `pip uninstall <paquete>`
-- Para listar los **requerimientos de un proyecto** (todos los paquetes que utiliza): `pip freeze`
-- Para **guardar** una lista de paquetes de una aplicación en un bloc de notas: `pip freeze > requirements.txt`
+- Para **desinstalar** paquetes: `python -m pip uninstall <paquete>`
+- Para listar los **requerimientos de un proyecto** (todos los paquetes que utiliza): `python -m pip freeze`
+- Para **guardar** una lista de paquetes de una aplicación en un bloc de notas: `python -m pip freeze > requirements.txt`
 
 > [!NOTE]
-> Cuando un paquete **ya está instalado**, `pip` **no vuelve a instalarlo** (prácticamente no hace nada, para instalar una versión diferente debe desinstalarse; pero si se quiere la versión actualizada al día, se usa la bandera `--upgrade`)
+> - Cuando un paquete **ya está instalado**, `pip` **no vuelve a instalarlo** (prácticamente no hace nada, para instalar una versión diferente se debe desinstalar el paquete; pero si se quiere la última versión, se usa la bandera `--upgrade`).
+> - Cuando se activa un entorno virtual, **se puede omitir el comando `python -m`** de los comandos de `pip`; de manera que puedan utilizarse de la siguiente manera: `pip <comando>`, por ejemplo, `pip install pandas`.
 
 ---
 
@@ -59,7 +60,7 @@ Cuenta con múltiples sub comandos, pero se mencionarán los más esenciales:
 
 1. [Python Documentation - Entornos virtuales y paquetes](https://docs.python.org/es/3/tutorial/venv.html)
 2. [Python Documentation - Installing Python modules](https://docs.python.org/es/3/installing/index.html#installing-index)
-3. [Python Documentation - venv](https://docs.python.org/es/3.8/library/venv.html)
+3. [Python Documentation - venv](https://docs.python.org/es/3/library/venv.html)
 
 ---
 
