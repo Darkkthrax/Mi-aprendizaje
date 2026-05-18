@@ -12,9 +12,9 @@ Permite crear entornos virtuales en **diferentes carpetas**, permitiendo crear u
 
 Para crear un entorno virtual, primero se debe buscar la carpeta donde se almacenará dicho entorno virtual.
 
-Una vez seleccionada la carpeta, se ejecuta el comando `python -m venv <nombre-entorno>`. `<nombre-entorno>` se cambia por cualquier nombre que se quiera colocar al entorno a crear (Se recomienda que sea nemotécnico y diferenciador).
+Una vez seleccionada la carpeta, se ejecuta el comando `python -m venv <nombre-entorno>`. `<nombre-entorno>` se cambia por cualquier nombre que se quiera colocar al entorno a crear (el estándar actual es el nombre `.venv`, lo que permite a varios IDEs, como VSCode, utilizar directamente estos entornos virtuales de manera automática).
 
-Esto creará una copia del intérprete de Python con el que se ejecutó el comando, además de las librerías estándar. Con esto, se tiene la base para comenzar a organizar el proyecto, importando librerías necesarias para el proyecto en específico y permitiendo gozar de los beneficios que traen los entornos virtuales.
+Esto creará una carpeta con una copia del intérprete de Python con el que se ejecutó el comando, además de las librerías estándar. Con esto, se tiene la base para comenzar a organizar el proyecto, importando librerías necesarias para el proyecto en específico y permitiendo gozar de los beneficios que traen los entornos virtuales.
 
 > [!NOTE]
 > Se utiliza la bandera `-m` para que Python ejecute un módulo como un script, lo que permite la ejecución de `pip`.
