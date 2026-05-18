@@ -49,6 +49,7 @@ Cuenta con múltiples sub comandos, pero se mencionarán los más esenciales:
 - Para **desinstalar** paquetes: `python -m pip uninstall <paquete>`
 - Para listar los **requerimientos de un proyecto** (todos los paquetes que utiliza): `python -m pip freeze`
 - Para **guardar** una lista de paquetes de una aplicación en un bloc de notas: `python -m pip freeze > requirements.txt`
+- Para instalar una lista de paquetes de un proyecto de un archivo "requirements.txt": `python -m pip install -r requirements.txt`
 
 > [!NOTE]
 > - Cuando un paquete **ya está instalado**, `pip` **no vuelve a instalarlo** (prácticamente no hace nada, para instalar una versión diferente se debe desinstalar el paquete; pero si se quiere la última versión, se usa la bandera `--upgrade`).
