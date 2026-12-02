@@ -15,7 +15,7 @@ Además, Bash permite crear _scripts_ (archivos de ejecución de comandos) a par
 A continuación, se mostrará una tabla de comandos esenciales para el manejo de Bash (sacados de [esta documentación](https://gist.github.com/bradtraversy/cc180de0edee05075a6139e42d5f28ce) del usuario _bradtraversy_ en GitHub Gist):
 
 > [!TIP]
-> Algunos atajos de teclado antes de utilizar cualquier comando:
+> Algunos atajos de teclado y notaciones antes de utilizar cualquier comando:
 >
 > - **`Flecha arriba (↑)`:** Escribe el último comando utilizado. Si se oprime varias veces, va mostrando y escribiendo los últimos comandos utilizados en la sesión actual.
 > - **`Flecha abajo (↓)`:** Escribe el siguiente comando. Si no existe algún comando siguiente, simplemente dejará en blanco la entrada de comandos.
@@ -24,8 +24,17 @@ A continuación, se mostrará una tabla de comandos esenciales para el manejo de
 > - **`Ctrl + C`:** Cancela la ejecución de un comando.
 > - **`Ctrl + R`:** Busca un comando del historial.
 > - **`Ctrl + D`:** Sale de la terminal.
-> - Se pueden ejecutar varios comandos utilizando **&&** entre cada comando.
-> - Para hacer que un comando se ejecute varias veces, se puede usar un ciclo de la siguiente manera: `{x..y}`, donde `x` es el valor inicial del ciclo y `y` es el valor final.
+> - Se pueden ejecutar varios comandos utilizando **&&** entre cada comando. Se ejecuta de manera secuencial, es decir, cada comando debe terminar para comenzar el siguiente (de izquierda a derecha).
+> - Para hacer que un comando se ejecute varias veces, se puede usar un ciclo de la siguiente manera:
+> ```bash
+> for i in {1..5}; do
+>   echo "$i"
+> done
+> ```
+>
+>  **NOTA:** La expansión de secuencia (`{x..y}`, donde `x` es el valor inicial y `y` es el valor final) es una abreviación de secuencias numéricas, por ejemplo: `{1..5}` da como resultado `1 2 3 4 5`.
+>
+> - ****
 
 > [!NOTE]
 >
@@ -109,6 +118,10 @@ A continuación, se mostrará una tabla de comandos esenciales para el manejo de
 > - `-j` comprime un _tarball_ usando bzip2.
 > - `-W` verifica un archivo almacenado.
 > - `-r` añade o actualiza un archivo o directorio en un archivo _.tar_ existente.
+
+---
+
+## Fundamentos de Bash
 
 ---
 

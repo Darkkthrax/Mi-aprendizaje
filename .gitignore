@@ -1,0 +1,20 @@
+# Carpetas ocultas
+Mio/
+Obsoleto/
+.vscode/
+.venv/
+Fases_de_aprendizaje/
+
+# Caché
+.mypy_cache/
+.ruff_cache/
+
+# Configuración de Workspace
+.markdownlint.json
+
+# Archivos de pruebas
+laboratorio.py
+
+# Archivos propios
+*.pdf
+README_template.md
