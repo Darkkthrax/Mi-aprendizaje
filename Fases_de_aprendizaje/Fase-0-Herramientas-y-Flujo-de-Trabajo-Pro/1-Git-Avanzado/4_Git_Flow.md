@@ -84,7 +84,7 @@ Cuando se termina de trabajar una nueva función, se utiliza el comando `git flo
 
 #### Rama `hotfix`
 
-Se utiliza para las **correcciones urgentes**. Almacena los cambios de alta prioridad (y que son de último momento) para corregir errores críticos y que deben ser corregidos rápidamente. Es una rama que se comunica directamente con las ramas `main` y `develop` para solucionar y subir directamente los errores que necesiten ser corregidos de manera oportuna. Cada que se aplica un cambio en esta rama, la etiqueta de versión **debe ser actualizada**. 
+Se utiliza para las **correcciones urgentes**. Almacena los cambios de alta prioridad (y que son de último momento) para corregir errores críticos y que deben ser corregidos rápidamente. Es una rama que se comunica directamente con las ramas `main` y `develop` para solucionar y subir directamente los errores que necesiten ser corregidos de manera oportuna. Cada que se aplica un cambio en esta rama, la etiqueta de versión **debe ser actualizada**.
 
 Para iniciar a corregir código con una rama `hotfix`, se utiliza el comando `git flow hotfix start <version>`, donde `<version>` será la **nueva versión** para la etiqueta de versionamiento.
 
@@ -92,11 +92,11 @@ Cuando se termina una corrección de `hotfix`, se utiliza el comando `git flow h
 
 #### Rama `bugfix`
 
-Se utiliza para las **correcciones menores**. Esta rama almacena correcciones menores del proyecto (parches) de cualquier tipo. Se comunica con las ramas `develop` y `release`. A diferencia de `hotfix`, esta rama es utilizada para correcciones **planeadas**, bugs que no son críticos o que son menores, y que no rompen la aplicación en caso de suceder. 
+Se utiliza para las **correcciones menores**. Esta rama almacena correcciones menores del proyecto (parches) de cualquier tipo. Se comunica con las ramas `develop` y `release`. A diferencia de `hotfix`, esta rama es utilizada para correcciones **planeadas**, bugs que no son críticos o que son menores, y que no rompen la aplicación en caso de suceder.
 
 Para iniciar a crear cambios con una rama `bugfix`, se utiliza el comando `git flow bugfix start <nombre-cambio>`
 
-Para finalizar la rama y fusionar cambios, se utiliza `git flow bugfix finish <nombre-cambio>`. 
+Para finalizar la rama y fusionar cambios, se utiliza `git flow bugfix finish <nombre-cambio>`.
 
 #### Rama `release`
 
@@ -108,12 +108,12 @@ Una vez que se quiera terminar de usar la rama y se realice la publicación, se 
 
 > [!NOTE]
 > Cuando se crea alguna de las ramas de Git Flow, es importante que **no** tenga separaciones como organización. Por ejemplo, `tema/sub-tema/archivo`, este nombre podría hacer que Git Flow **no detecte la rama**, por lo que no podrían ejecutarse los comandos de finalización.
-> 
+>
 > Este flujo de trabajo sirve tanto de manera **local** como de manera **remota**. Por lo general, si se trabaja solo, es mejor solo mantener actualizado el repositorio remoto por medio de `main` y `develop`; pero si se trabaja en equipo, lo mejor es **actualizar y subir todas las ramas** en las que se trabajen a la rama remota para mantener **trazabilidad, gestión de código y mejor orden**.
 
 > [!TIP]
 > Para cambiar entre las distintas ramas con las que cuenta Git Flow, simplemente se utiliza el comando `git checkout <nombre-rama>`.
-> 
+>
 > Para agregar ramas al repositorio remotos, se utiliza el siguiente comando: `git flow <tipo-rama> publish <nombre-cambio>`, por ejemplo, `git flow feature publish new-browser`. De igual manera, se puede agregar la bandera `-p` para hacer un _push_ a la rama remota en GitHub cuando se finaliza una rama con `finish`, de la siguiente manera: `git flow <tipo-rama> finish -p <nombre-cambio>`.
 
 ---

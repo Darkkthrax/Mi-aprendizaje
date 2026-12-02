@@ -118,7 +118,7 @@ def saludar(nombres: list[str]) -> None:
         print(f'¡Hola {nombre}!')
 
 alumnos = ["Martín", "Alejandra", "Jonathan"]
-valores = [28, 27, 30, 40] 
+valores = [28, 27, 30, 40]
 
 saludar(alumnos)    # Funcionará sin problemas y el verificador no mostrará error
 saludar(valores)    # No funcionará debido a que la lista contiene enteros y mypy lo marcará como error

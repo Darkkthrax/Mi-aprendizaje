@@ -69,7 +69,7 @@ Para gestionar paquetes en `uv` también se utiliza **`pip`**, solo que se utili
 - `uv pip install <paquete>>=<versión>` instala una versión igual o superior a la deseada de un paquete, por ejemplo, `uv pip install pandas>=1.0`.
 - `uv pip install <paquete>==<versión>` instala la versión deseada de un paquete, por ejemplo, `uv pip install pandas==1.0`.
 - `uv pip install "git+<URL-proyecto>"` instala un paquete desde GitHub.
-- `uv pip freeze` muestra la lista de librerías utilizadas en un proyecto (sin guardarlas en un archivo). 
+- `uv pip freeze` muestra la lista de librerías utilizadas en un proyecto (sin guardarlas en un archivo).
 - `uv pip freeze > requirements.txt` guarda en una lista todos los paquetes y librerías que son utilizadas en un proyecto.
 - `uv pip install -r requirements.txt` instala todos los paquetes necesarios en un proyecto desde un archivo "requirements.txt".
 

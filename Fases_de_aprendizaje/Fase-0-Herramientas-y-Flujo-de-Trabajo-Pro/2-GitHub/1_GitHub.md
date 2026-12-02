@@ -30,7 +30,7 @@ Por lo general, son repositorios de aplicaciones privadas de empresas, las cuale
 
 ### README.md
 
-Son archivos de documentación propios de cada repositorio de GitHub. Actualmente cada repositorio **debe** tener un archivo README.md para explicar la funcionalidad, estructura, instalación y uso de la aplicación que contiene. 
+Son archivos de documentación propios de cada repositorio de GitHub. Actualmente cada repositorio **debe** tener un archivo README.md para explicar la funcionalidad, estructura, instalación y uso de la aplicación que contiene.
 
 Son importantes porque permiten a los nuevos desarrolladores o colaboradores del repositorio comprender el objetivo, la finalidad, el alcance y los detalles técnicos de la aplicación que modificarán.
 

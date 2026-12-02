@@ -1,4 +1,5 @@
 # En este archivo, encontrarás los ejemplos del tema de las "Expresiones Idiomáticas"
+mensaje: int | str
 
 # Ejemplo 1.
 edad = 18
@@ -26,9 +27,9 @@ print(f"Resultado ejemplo 4: {mensaje}")
 cuadrados = [i**2 for i in range(1, 5)]
 print(f"Resultado ejemplo 5: {cuadrados}")
 
-#E Ejemplo 6.
+# Ejemplo 6.
 cuadrados = []
 
-for i in range(1,5):
+for i in range(1, 5):
     cuadrados.append(i**2)
 print(f"Resultado ejemplo 6: {cuadrados}")
