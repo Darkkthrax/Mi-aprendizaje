@@ -23,7 +23,7 @@ git config --global user.email "un@email.com"
 
 > [!TIP]
 > Si quieres cambiar el nombre de usuario en un repositorio específico, solo debes ejecutar el código **sin utilizar el parámetro** `global`
-> 
+>
 >    ```bash
 >    git config user.name "Alias"
 >    ```

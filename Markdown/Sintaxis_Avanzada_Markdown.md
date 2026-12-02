@@ -159,7 +159,7 @@ Esto permite que Markdown sea más flexible. De lo contrario, lo tomará como te
     - Este es mi texto de código, no pude hacer una lista con esto
     - Segundo elemento
 
-</details> 
+</details>
 
 ---
 

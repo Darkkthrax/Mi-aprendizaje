@@ -202,7 +202,7 @@ title Uso de Lenguajes
 "C++" : 20
 ```
 
-Para cambiar los colores de la gráfica por colores prediseñados, se puede agregar al inicio el comando `%%{init: {'theme': 'nombre_de_tema_prediseñado'}}%%`. Algunos temas prediseñados con los que cuenta mermaid son: 
+Para cambiar los colores de la gráfica por colores prediseñados, se puede agregar al inicio el comando `%%{init: {'theme': 'nombre_de_tema_prediseñado'}}%%`. Algunos temas prediseñados con los que cuenta mermaid son:
 
 - **default:** Colores por defecto
 - **neutral:** Escalas de grises

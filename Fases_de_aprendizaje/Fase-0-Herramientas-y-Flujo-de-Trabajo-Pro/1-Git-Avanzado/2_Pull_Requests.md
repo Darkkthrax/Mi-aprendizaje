@@ -94,11 +94,11 @@ Para actualizar la misma rama que se utiliza para aplicar los cambios del Pull R
 
 En caso de que la rama base reciba nuevos cambios (ya sea la fusión de Pull Requests de otros colaboradores o cambios de código directamente), se pueden utilizar 2 métodos:
 
-- **Usar `gh pr update-branch`:** Actualiza la rama del PR desde GitHub sin necesidad de realizar un check a la rama directamente de manera local. Se puede especificar la rama a actualizar usando `gh pr update-branch <id-PR>`, por ejemplo, `gh pr update-branch 1354`. GitHub lo realiza automáticamente, pero crea un *merge commit* dentro de la rama del PR. 
+- **Usar `gh pr update-branch`:** Actualiza la rama del PR desde GitHub sin necesidad de realizar un check a la rama directamente de manera local. Se puede especificar la rama a actualizar usando `gh pr update-branch <id-PR>`, por ejemplo, `gh pr update-branch 1354`. GitHub lo realiza automáticamente, pero crea un *merge commit* dentro de la rama del PR.
 
 > [!TIP]
 > Si no se quiere crear un *merge commit* para tener un historial más limpio, se puede utilizar la bandera `--rebase` para que el commit ancestral (donde se crea la bifurcación entre la rama base y la rama del PR) se actualice al último commit de la rama base, actualizando los cambios de la rama PR. Si Git encuentra conflictos, los mostrará de manera que puedan solucionarse de manera manual.
- 
+
 - **Usar `git fetch origin <rama-base>`:** Descarga los cambios de la rama base del PR usando Git de manera local, pero no los aplica. Se puede utilizar sin agregar más parámetros al ubicarse en la rama del PR de manera local con un `checkout`. Se combina con `git merge origin/<rama-base>` o `git rebase origin/<rama-base>` dependiendo de si se quieren fusionar los cambios o añadirlos a la rama del PR para aplicar los cambios.
 
 Si se utiliza `git merge origin/<rama-base>` y hay conflictos, Git marcará los conflictos para resolverlos manualmente (uno tras otro). Luego de resueltos, simplemente se realiza un `git commit` para terminar la fusión.
