@@ -2,7 +2,10 @@
 
 Bash (**B**ourne **A**gain **SH**ell) es un _shell_, una interfaz que permite al usuario interactuar con el sistema operativo mediante comandos, utilizado principalmente para sistemas GNU/Linux. Nació como un reemplazo del Bourne Shell de Unix (**sh**) para el proyecto GNU.
 
-Cada comando contiene un símbolo que indica la espera por la entrada de un comando por parte del usuario, dependiendo del símbolo, puede indicar 2 cosas: si tiene un símbolo de dólar (**$**), indica que se accedió al _shell_ como un usuario normal; si tiene un símbolo de almohadilla (**#**), indica que se accedió como un _"super usuario"_ en el **root** del sistema.
+Por defecto, cada comando contiene un símbolo que indica la espera por la entrada de un comando por parte del usuario, dependiendo del símbolo, puede indicar 2 cosas: si tiene un símbolo de dólar (**$**), indica que se accedió al _shell_ como un usuario normal; si tiene un símbolo de almohadilla (**#**), indica que se accedió como un _"super usuario"_ en el **root** del sistema.
+
+> [!NOTE]
+> Estos símbolos pueden ser configurados, se recomienda usar el comando `whoami` para mayor certeza del usuario que se utiliza.
 
 Es ampliamente utilizado en sistemas operativos como Linux (usando Ubuntu) o MacOS, y es utilizado en emulaciones de Bash (como **Git Bash** para ejecutar comandos de Git en Windows). Debido a que Linux es un sistema operativo gratuito, es utilizado en muchas ocasiones por servidores de empresas debido a su eficiencia y rapidez en comparación con otros sistemas operativos.
 
@@ -23,18 +26,18 @@ A continuación, se mostrará una tabla de comandos esenciales para el manejo de
 > - **`Ctrl + L`:** Limpia la terminal.
 > - **`Ctrl + C`:** Cancela la ejecución de un comando.
 > - **`Ctrl + R`:** Busca un comando del historial.
-> - **`Ctrl + D`:** Sale de la terminal.
-> - Se pueden ejecutar varios comandos utilizando **&&** entre cada comando. Se ejecuta de manera secuencial, es decir, cada comando debe terminar para comenzar el siguiente (de izquierda a derecha).
+> - **`Ctrl + D`:** Permite marcar el final de un archivo (_End-of-file_, `EOF`) para indicarle a la terminal cuándo guardar los cambios realizados en un archivo.
 > - Para hacer que un comando se ejecute varias veces, se puede usar un ciclo de la siguiente manera:
+>
 > ```bash
 > for i in {1..5}; do
 >   echo "$i"
 > done
 > ```
 >
->  **NOTA:** La expansión de secuencia (`{x..y}`, donde `x` es el valor inicial y `y` es el valor final) es una abreviación de secuencias numéricas, por ejemplo: `{1..5}` da como resultado `1 2 3 4 5`.
+> **NOTA:** La expansión de secuencia (`{x..y}`, donde `x` es el valor inicial y `y` es el valor final) es una abreviación de secuencias numéricas, por ejemplo: `{1..5}` da como resultado `1 2 3 4 5`.
 >
-> - ****
+> - ***
 
 > [!NOTE]
 >
@@ -63,10 +66,11 @@ A continuación, se mostrará una tabla de comandos esenciales para el manejo de
 | `mkdir [dir]`                         | Crea un directorio                                                                               | Sí                                      |
 | `touch [arch.]`                       | Crea un archivo                                                                                  | Sí                                      |
 | `rm [arch.]`                          | Elimina un archivo                                                                               | Sí                                      |
-| `rm -i [arch.]`                       | Elimina un directorio o archivo, preguntando antes de eliminar                                   | Sí                                      |
+| `rm -i [arch.]`                       | Elimina un directorio o archivo, solicitando confirmación antes de eliminar                      | Sí                                      |
+| `rm -ri [dir]`                        | Elimina directorios recursivamente solicitando confirmación                                      | ?                                       |
 | `rm -r [dir]`                         | Elimina un directorio de manera recursiva                                                        | Sí                                      |
-| `rm -rf [dir]`                        | Elimina un directorio con su contenido                                                           | Sí                                      |
-| `rm ./*`                              | Elimina todos los elementos en la carpeta actual                                                 | Sí                                      |
+| `rm -rf [dir]`                        | Elimina un directorio recursivamente **¡SIN SOLICITAR CONFIRMACIÓN!**                            | Sí                                      |
+| `rm ./*`                              | Elimina todos los archivos en la carpeta actual (Excepto archivos ocultos o directorios)         | Sí                                      |
 | `cp [arch.] [dir]`                    | Copia un archivo a un directorio específico                                                      | Sí                                      |
 | `mv [arch.] [dir]`                    | Mueve un archivo a un directorio específico                                                      | Sí                                      |
 | `mv [dir] [dir]`                      | Mueve un directorio a otro                                                                       | Sí                                      |
@@ -123,14 +127,32 @@ A continuación, se mostrará una tabla de comandos esenciales para el manejo de
 
 ## Fundamentos de Bash
 
+### Listas de comandos y operadores de control
+
+Son una secuencia de comandos separados por caracteres especiales, los cuales tienen diferentes funcionalidades y utilidades para el _scripting_.
+Los caracteres son: `;`, `&`, `&&` (AND) y `||` (OR); siendo `;` y `&` los únicos caracteres que pueden usarse para terminar una secuencia de comandos.
+
+- **`;`:** Cuando 2 comandos están separados por un punto y coma, Bash los ejecutará secuencialmente (de izquierda a derecha), esperando que cada comando termine y **sin tener en cuenta si alguno terminó con error**.
+- **`&`:** Cuando un comando termina con este operador, Bash lo ejecutará en segundo plano (_background_) y son utilizados para comandos asíncronos. La terminal no espera a que terminen para continuar ejecutando otros comandos.
+- **`&&` (AND):** Permite ejecutar comando secuencialmente, de izquierda a derecha, únicamente si el comando de la derecha termina correctamente; si no, el comando de la derecha no se ejecuta. Por ejemplo: `comando1 && comando2`, si `comando1` termina correctamente, `comando2` se ejecutará; de lo contrario, no lo hará.
+- **`||` (OR):** Ejecutará el comando de la derecha únicamente si el comando de la izquierda termina con un error. Por ejemplo: `comando1 || comando2`, solamente ejecutará `comando2` si `comando1` falla o no termina correctamente.
+
+### Tuberías (_Pipelines_)
+
+Son los caracteres `|` y `|&` que sirven para conectar las salidas de los comandos con otros secuencialmente (de izquierda a derecha).
+
+- **`l`:** Únicamente envía la salida normal (_standard output_, abreviado comúnmente como `stdout`) a la entrada estándar (_standard input_, `stdin`) del siguiente comando. Por ejemplo: `cat -n ./Herramientas/Terminales/2_Bash.md | grep "Pipelines"`.
+- **`l&`:** Envía la salida estándar de un comando y sus posibles errores (_standard error_, `stderr`) al siguiente comando, separando las salidas y evitando contaminar la entrada del siguiente comando. Por ejemplo: `cat a |& grep 'No'`; `cat a` dará un error que podrá utilizarse en la búsqueda de `grep 'No'`.
+
 ---
 
 ## Referencias
 
 1. [Opensource - What is Bash?](https://opensource.com/resources/what-bash)
-2. [UNIR - ¿Qué es bash script?](https://unirfp.unir.net/revista/ingenieria-y-tecnologia/bash-script/)
-3. [Wikipedia - Bash](https://es.wikipedia.org/wiki/Bash)
-4. [Bradtraversy (GitHub Gist) - terminal-commands.md](https://gist.github.com/bradtraversy/cc180de0edee05075a6139e42d5f28ce)
+2. [GNU - Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html)
+3. [UNIR - ¿Qué es bash script?](https://unirfp.unir.net/revista/ingenieria-y-tecnologia/bash-script/)
+4. [Wikipedia - Bash](https://es.wikipedia.org/wiki/Bash)
+5. [Bradtraversy (GitHub Gist) - terminal-commands.md](https://gist.github.com/bradtraversy/cc180de0edee05075a6139e42d5f28ce)
 
 ---
 
