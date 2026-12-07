@@ -48,9 +48,26 @@ A continuación, se mostrará una tabla de comandos esenciales para el manejo de
 | Comando                               | Función                                                                                          | Uso en Git Bash                         |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------- |
 | `man`                                 | Mostrar el manual sobre un comando                                                               | No, pero cuenta con la bandera `--help` |
+| `whatis`                              | Da un resumen de la funcionalidad de un comando                                                  | ?                                       |
+| `help`                                | Da información de comandos _builtins_                                                            | ?                                       |
 | `whoami`                              | Muestra el usuario que inició la sesión                                                          | Sí                                      |
 | `date`                                | Muestra la hora y fecha actual de la sesión                                                      | Sí                                      |
+| `uname`                               | Permite saber la información del sistema operativo (sin opciones, solo dice el nombre)           | ?                                       |
+| `clear`                               | Limpia las salidas y los comandos de la terminal (sin eliminar el historial)                     | ?                                       |
+| `chmod`                               | Permite asignar permisos de acceso a directorios y archivos                                      | ?                                       |
+| `chown`                               | Permite cambiar el propietario o el grupo de directorios y archivos (o ambos)                    | ?                                       |
+| `sudo`                                | Ejecuta los comandos con privilegios de administrador                                            | ?                                       |
+| `ps`                                  | Permite visualizar un reporte instantáneo (no es a tiempo real) de los procesos en ejecución     | ?                                       |
+| `kill`                                | Por lo general, se usa para finalizar procesos mediante sus ID (`pid`)                           | ?                                       |
 | `pwd`                                 | Muestra la ruta del directorio en el que se trabaja                                              | Sí                                      |
+| `df`                                  | Muestra un reporte del uso del disco de almacenamiento del sistema                               | ?                                       |
+| `du`                                  | Realiza una estimación del almacenamiento usado por un archivo o directorio (En Kb)              | ?                                       |
+| `which <comando>`                     | Localiza la ruta de un ejecutable o comando según el PATH                                        | ?                                       |
+| `file <arch.>`                        | Muestra el tipo de archivo de cualquier archivo                                                  | ?                                       |
+| `curl`                                | Transfiere datos desde y hacia servidores mediante protocolos como HTTP, HTTPS, FTP, etc.        | ?                                       |
+| `sort <arch.>`                        | Ordena las líneas de texto de un archivo o, si no se declara un archivo, las palabras ingresadas | ?                                       |
+| `wc <arch.>`                          | Imprime número de líneas, palabras y bytes para cada archivo                                     | ?                                       |
+| `tee`                                 | Copia la entrada de datos en varios archivos y emite los datos como una salida estándar          | ?                                       |
 | `ls`                                  | Lista el contenido de un directorio                                                              | Sí                                      |
 | `ls -a`                               | Lista el contenido de un directorio **incluyendo archivos ocultos**                              | Sí                                      |
 | `ls -l`                               | Lista el contenido de un directorio **con más información**                                      | Sí                                      |
@@ -64,6 +81,7 @@ A continuación, se mostrará una tabla de comandos esenciales para el manejo de
 | `open [dir]`                          | **MacOS:** Abre cualquier directorio, archivo o página web                                       | No                                      |
 | `xdg-open [dir]`                      | **Linux (con xdg-utils):** Abre cualquier directorio, archivo o página web                       | No                                      |
 | `mkdir [dir]`                         | Crea un directorio                                                                               | Sí                                      |
+| `mkdir -p [dir]`                      | Crea un directorio con sus directorios padres (en caso de que no existan)                        | ?                                       |
 | `touch [arch.]`                       | Crea un archivo                                                                                  | Sí                                      |
 | `rm [arch.]`                          | Elimina un archivo                                                                               | Sí                                      |
 | `rm -i [arch.]`                       | Elimina un directorio o archivo, solicitando confirmación antes de eliminar                      | Sí                                      |
@@ -71,7 +89,8 @@ A continuación, se mostrará una tabla de comandos esenciales para el manejo de
 | `rm -r [dir]`                         | Elimina un directorio de manera recursiva                                                        | Sí                                      |
 | `rm -rf [dir]`                        | Elimina un directorio recursivamente **¡SIN SOLICITAR CONFIRMACIÓN!**                            | Sí                                      |
 | `rm ./*`                              | Elimina todos los archivos en la carpeta actual (Excepto archivos ocultos o directorios)         | Sí                                      |
-| `cp [arch.] [dir]`                    | Copia un archivo a un directorio específico                                                      | Sí                                      |
+| `cp [arch.] [dir]`                    | Copia un archivo o directorio a un directorio específico                                         | Sí                                      |
+| `cp -r [dir] [dir]`                   | Copia recursivamente todos los archivos y directorios dentro de una carpeta a otra               | ?                                       |
 | `mv [arch.] [dir]`                    | Mueve un archivo a un directorio específico                                                      | Sí                                      |
 | `mv [dir] [dir]`                      | Mueve un directorio a otro                                                                       | Sí                                      |
 | `mv [nombre_elemento] [nuevo_nombre]` | Cambia el nombre de carpetas o archivos                                                          | Sí                                      |
@@ -86,7 +105,7 @@ A continuación, se mostrará una tabla de comandos esenciales para el manejo de
 | `echo 'texto'`                        | Muestra información dada por el usuario en la terminal                                           | Sí                                      |
 | `echo 'texto' > [arch.]`              | Crea un archivo con el texto como contenido inicial                                              | Sí                                      |
 | `echo 'texto' >> [arch.]`             | Añade el texto a un archivo existente                                                            | Sí                                      |
-| `nano`                                | Editor de texto integrado en distribuciones de Linux, MacOS y Git Bash                           | Sí                                      |
+| `nano`                                | Editor de texto independiente (Debe ser instalado antes de poder usarse)                         | Sí                                      |
 | `nano [arch.]`                        | Crea o edita un archivo usando "nano" (`Ctrl+X` termina; `Y` confirma, `N` descarta)             | Sí                                      |
 | `head [arch.]`                        | Muestra las primeras 10 líneas de contenido de un archivo                                        | Sí                                      |
 | `head -n x [arch.]`                   | Se reemplaza `x` por el número de primeras líneas que se quieren mostrar                         | Sí                                      |
@@ -101,7 +120,7 @@ A continuación, se mostrará una tabla de comandos esenciales para el manejo de
 | `ln -s [arch.] [symlink]`             | Crea un archivo que apunta a otro, creando atajos (`symlinks`)                                   | Sí                                      |
 | `rm [symlink]`                        | Elimina un archivo tipo "atajo"                                                                  | Sí                                      |
 | `mklink [symlink] [arch.]`            | Crea un archivo que apunta a otro                                                                | No                                      |
-| `tar`                                 | Programa que concatena muchos archivos en uno solo (llamado _tarball_) y viceversa               | Sí                                      |
+| `tar`                                 | Comando usado para crear archivos "de archivado" (contenedor con múltiples archivos y carpetas)  | Sí                                      |
 | `tar czvf [dir].tar.gz [dir]`         | Crea un _tarball_                                                                                | Sí                                      |
 | `tar tzvf [dir]`                      | Muestra el contenido de un _tarball_                                                             | Sí                                      |
 | `tar xzvf [dir].tar.gz`               | Extrae un _tarball_                                                                              | Sí                                      |
@@ -126,6 +145,10 @@ A continuación, se mostrará una tabla de comandos esenciales para el manejo de
 ---
 
 ## Fundamentos de Bash
+
+Además de los comandos, Bash cuenta con múltiples elementos que permiten realizar archivos ejecutables (normalmente terminados en `.sh`) o para crear líneas de comandos más complejas en una sola ejecución, sin necesidad de ejecutar múltiples líneas diferentes. Básicamente, como otro lenguaje de programación, pero enfocado en la terminal y los sistemas operativos Unix.
+
+### Variables
 
 ### Listas de comandos y operadores de control
 
@@ -153,6 +176,23 @@ Son los caracteres `|` y `|&` que sirven para conectar las salidas de los comand
 3. [UNIR - ¿Qué es bash script?](https://unirfp.unir.net/revista/ingenieria-y-tecnologia/bash-script/)
 4. [Wikipedia - Bash](https://es.wikipedia.org/wiki/Bash)
 5. [Bradtraversy (GitHub Gist) - terminal-commands.md](https://gist.github.com/bradtraversy/cc180de0edee05075a6139e42d5f28ce)
+6. [Hostinger - How to use the Tar command in Linux](https://www.hostinger.com/tutorials/linux-tar-command-with-examples/)
+7. [Ionos - Introducción a la asignación de permisos de directorios en Linux](https://www.ionos.com/es-us/digitalguide/servidores/know-how/asignacion-de-permisos-de-acceso-con-chmod/)
+8. [Hostinger - Cómo usar el comando chown en Linux](https://www.hostinger.com/co/tutoriales/comando-chown-linux/)
+9. [PhoenixNAP - How to Use the Linux sudo Command](https://phoenixnap.com/kb/linux-sudo)
+10. [W3schools - Bash ps Command - Snapshot of Current Processes](https://www.w3schools.com/bash/bash_ps.php)
+11. [W3schools - Bash kill Command - Terminate Processes](https://www.w3schools.com/bash/bash_kill.php)
+12. [W3schools - Bash du Command - File Space Usage](https://www.w3schools.com/bash/bash_du.php)
+13. [voidNull - which: localiza la ruta de un comando](https://voidnull.es/which-localiza-la-ruta-de-un-comando/)
+14. [Wikipedia - Comandos Bash](https://es.wikipedia.org/wiki/Comandos_Bash)
+15. [Linuxize - Linux uname Command: Print System Information](https://linuxize.com/post/uname-command-in-linux/)
+16. [W3schools - Bash curl Command - Transfer a URL](https://www.w3schools.com/bash/bash_curl.php)
+17. [W3schools - Bash sort Command - Sort Line of Text Files](https://www.w3schools.com/bash/bash_sort.php)
+18. [Geeks for Geeks - wc command in Linux with examples](https://www.geeksforgeeks.org/linux-unix/wc-command-linux-examples/)
+19. [Ionos - Comando tee en Linux: cómo escribir la salida estándar en varios archivos a la vez](https://www.ionos.com/es-us/digitalguide/servidores/configuracion/comando-tee-en-linux/)
+
+> [!NOTE]
+> Se consultaron los manuales locales de Bash mediante `man` y `help`.
 
 ---
 
