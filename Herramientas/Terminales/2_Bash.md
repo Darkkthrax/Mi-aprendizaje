@@ -148,7 +148,82 @@ A continuación, se mostrará una tabla de comandos esenciales para el manejo de
 
 Además de los comandos, Bash cuenta con múltiples elementos que permiten realizar archivos ejecutables (normalmente terminados en `.sh`) o para crear líneas de comandos más complejas en una sola ejecución, sin necesidad de ejecutar múltiples líneas diferentes. Básicamente, como otro lenguaje de programación, pero enfocado en la terminal y los sistemas operativos Unix.
 
+Para crear un archivo de _scripting_, se crea un nuevo archivo con la extensión `.sh`. Para editarlos, basta con un editor de texto o con un IDE.
+Una vez creado, se **tienen que dar permisos de ejecución** (por defecto, todo archivo recién creado no cuenta con permiso de ejecución). Se otorga de la siguiente manera:
+
+```bash
+chmod +x <ruta_script> # Agrega la ejecución de archivos al propietario y el grupo perteneciente
+```
+
+> [!NOTE]
+> `+x` permite que Bash ejecute el script una vez que sea llamado. En Bash, los permisos están representados por las siguientes letras:
+>
+> - **`r` (_read_):** permite ver el contenido de un archivo.
+> - **`w` (_write_):** permite modificar el contenido de un archivo.
+> - **`x` (_eXecute_):** permite ejecutar un archivo.
+> 
+> Para verificar los permisos de un archivo, se usa el comando `ls -l <ruta_archivo>`; a la izquierda, aparecerá un conjunto de 10 caracteres:
+> 1. Por lo general, el primer carácter indica que es un archivo (`-`)
+> 2. Los 3 caracteres siguientes indican **los permisos del creador del archivo** (al crear un nuevo archivo: `rw-`)
+> 3. Los siguientes 3 caracteres son **los permisos para el mismo grupo del creador** (al crear un nuevo archivo: `r--`)
+> 4. Los últimos 3 caracteres son **los permisos para los otros usuarios** (al crear un nuevo archivo: `r--`)
+
 ### Variables
+
+Son elementos utilizados para almacenar información para ser utilizada a través de un script. En Bash, no son tipificados, por lo que las variables pueden contener cualquier tipo de dato.
+Para declarar y asignar el valor a una variable, se utiliza el símbolo igual (`=`) antes del nombre de la variable:
+
+```bash
+nombre = "Jero"
+```
+
+Para llamar el valor de la variable, se utiliza el símbolo de dólar (`$`):
+
+```bash
+echo "Mi nombre es $nombre"
+```
+
+#### Variables de entorno
+
+Son variables del sistema que contienen información del propio sistema para su correcto funcionamiento, normalmente almacenan ubicaciones de ejecutables o de aplicaciones por defecto. Algunos de los más importantes son:
+
+- **`$PATH`:** Almacena una lista de directorios que la terminal consulta cuando va a ejecutar un comando. Si un comando no se encuentra, es probable que su ruta no se encuentre en esta variable.
+- **`$export`:**
+
+#### Variables locales y globales
+
+Son 2 tipos distintos de variables, definidas por su enfoque (_scope_). Las variables locales únicamente pueden ser utilizadas y llamadas dentro de secciones de código (como las funciones), mientras que una variable global puede ser utilizada desde cualquier sección del código.
+Por ejemplo de una función:
+
+```bash
+saludo(){
+    local name="Jerónimo"
+    echo "Hola $name"
+}
+saludo
+```
+
+#### Operaciones
+
+Con las variables, se pueden operar mediante **concatenación** (unión de información de variables) y operaciones **aritméticas**:
+
+```bash
+# Operación de concatenación
+nombre="Jerónimo"
+apellido="Orozco"
+echo "Mi nombre es $nombre $apellido"
+
+# Operación aritmética
+base=3
+altura=4
+area=$(((base*altura)/2))
+echo $area
+```
+
+> [!IMPORTANT]
+> En Bash, para ejecutar operaciones aritméticas se utilizan 2 paréntesis `(( ))`, y se utiliza el símbolo de dólar `$` al inicio para que la variable almacene dicho valor. Este término se conoce como **expansión aritmética**.
+
+---
 
 ### Listas de comandos y operadores de control
 
@@ -171,8 +246,8 @@ Son los caracteres `|` y `|&` que sirven para conectar las salidas de los comand
 
 ## Referencias
 
-1. [Opensource - What is Bash?](https://opensource.com/resources/what-bash)
-2. [GNU - Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html)
+1. [GNU - Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html)
+2. [Opensource - What is Bash?](https://opensource.com/resources/what-bash)
 3. [UNIR - ¿Qué es bash script?](https://unirfp.unir.net/revista/ingenieria-y-tecnologia/bash-script/)
 4. [Wikipedia - Bash](https://es.wikipedia.org/wiki/Bash)
 5. [Bradtraversy (GitHub Gist) - terminal-commands.md](https://gist.github.com/bradtraversy/cc180de0edee05075a6139e42d5f28ce)
@@ -190,6 +265,9 @@ Son los caracteres `|` y `|&` que sirven para conectar las salidas de los comand
 17. [W3schools - Bash sort Command - Sort Line of Text Files](https://www.w3schools.com/bash/bash_sort.php)
 18. [Geeks for Geeks - wc command in Linux with examples](https://www.geeksforgeeks.org/linux-unix/wc-command-linux-examples/)
 19. [Ionos - Comando tee en Linux: cómo escribir la salida estándar en varios archivos a la vez](https://www.ionos.com/es-us/digitalguide/servidores/configuracion/comando-tee-en-linux/)
+20. [KodeKloud - How to Make a Bash Script File Executable in Linux](https://kodekloud.com/blog/make-bash-script-file-executable-linux/)
+21. [W3schools - Bash Variables](https://www.w3schools.com/bash/bash_variables.php)
+22. [Boot.Dev - The PATH Environment Variable in Linux Explained](https://www.boot.dev/blog/devops/linux-path-variable)
 
 > [!NOTE]
 > Se consultaron los manuales locales de Bash mediante `man` y `help`.
