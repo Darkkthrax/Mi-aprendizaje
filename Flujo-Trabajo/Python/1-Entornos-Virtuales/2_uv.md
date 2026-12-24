@@ -57,6 +57,29 @@ Para desactivar un entorno virtual, basta con escribir y ejecutar el comando `de
 
 ---
 
+## Gestión de proyectos
+
+Con `uv` se pueden gestionar las dependencias y configuración de los proyectos de Python mediante archivos `pyproject.toml`.
+Estos archivos van en la raíz del proyecto.
+
+Para iniciar un proyecto, se usa el comando `uv init <nombre-proyecto>`.
+
+Al ejecutarlo, `uv` iniciará el proyecto completamente:
+
+- Crea archivos para iniciar `git` en el proyecto, así como inicia un archivo `.gitignore`.
+- Agrega un archivo `.python-version` para almacenar la versión de python.
+- Crea el archivo `pyproject.toml` para la configuración del proyecto y sus dependencias.
+- Crea el `README.md` del proyecto.
+- Crea el archivo `main.py` con un "hola mundo!"
+
+> [!NOTE]
+> En caso de ya tener un proyecto abierto, pero sin haberlo iniciado previamente (es decir, que **no tenga** el archivo `pyproject.toml`), se utiliza el comando `uv init`.
+> Al ejecutarlo, no se volverá a iniciar git ni se crearán los archivos previamente existentes.
+
+Una vez iniciado el proyecto, se puede ejecutar por primera vez mediante el comando `uv run`
+
+---
+
 ## Gestión de paquetes
 
 Para gestionar paquetes en `uv` también se utiliza **`pip`**, solo que se utiliza como un **sub comando** del comando `uv`.
@@ -85,6 +108,7 @@ Para gestionar paquetes en `uv` también se utiliza **`pip`**, solo que se utili
 1. [GitHub - Repositorio de "UV"](https://github.com/astral-sh/uv)
 2. [UV Docs - Using Python environments](https://docs.astral.sh/uv/pip/environments/)
 3. [UV Docs - Managing Packages](https://docs.astral.sh/uv/pip/packages/)
+4. [UV Docs - Working on projects](https://docs.astral.sh/uv/guides/projects/#creating-a-new-project)
 
 ---
 
