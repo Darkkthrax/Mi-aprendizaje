@@ -76,11 +76,78 @@ Al ejecutarlo, `uv` iniciará el proyecto completamente:
 > En caso de ya tener un proyecto abierto, pero sin haberlo iniciado previamente (es decir, que **no tenga** el archivo `pyproject.toml`), se utiliza el comando `uv init`.
 > Al ejecutarlo, no se volverá a iniciar git ni se crearán los archivos previamente existentes.
 
-Una vez iniciado el proyecto, se puede ejecutar por primera vez mediante el comando `uv run`
+Además de estos archivos, si se utiliza algún comando de proyecto (`uv run`, `uv lock`, `uv sync`, etc.), `uv` creará un entorno virtual y un archivo `uv.lock`.
+
+### `pyproject.toml` y `uv.lock`
+
+`pyproject.toml` es el archivo que guarda la configuración de un proyecto así como sus dependencias (librerías).
+Principalmente son meta datos. Ejemplo tomado de la documentación oficial de uv:
+
+```toml
+[project]
+name = "hello-world"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+  { name = "ferris", email = "ferris@example.org" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+hello-world = "hello_world:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+```
+
+> [!TIP]
+> Para conocer de mejor manera cómo escribir y configurar `pyproject.toml`, se recomienda visitar [esta página](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/).
+
+Por otro lado, `uv.lock` guarda las versiones exactas de las dependencias utilizadas en el entorno virtual del proyecto.
+Es un TOML legible para humanos, pero **no debe modificarse manualmente**, lo administra uv automáticamente.
+
+#### Gestión de dependencias dentro de proyectos
+
+Al utilizar proyectos de `uv`, se puede utilizar el comando `uv add <dependencia>` para agregar e instalar las dependencias y librerías.
+Este comando permite gestionar automáticamente las dependencias en el proyecto y en `pyproject.toml`.
+
+Adicionalmente `uv add --dev <dependencia>` hace que una dependencia se marque como **herramienta de desarrollo** (linters, formatters, etc).
+De esta manera, no se incluirán al publicar el paquete de librerías.
+
+También se pueden marcar dependencias **opcionales** con la bandera `uv add --optional <dependencia>`.
+Estas dependencias son dependencias extras, que no son necesarias completamente para el funcionamiento de la aplicación.
+Se instalan únicamente si el usuario explícitamente lo quiere instalar.
+
+Para **instalar** las depedencias guardadas en un archivo `requirements.txt` se usa el siguiente comando:
+
+`uv add -r requirements.txt`.
+
+> [!TIP]
+> Sirve para importar dependencias instaladas con `pip` a un proyecto administrado por `uv`.
+
+Para **instalar** una dependencia a partir de un **repositorio de GitHub**, se puede agregar el link de instalación de la siguiente manera:
+
+`uv add "<dependencia> git+<https | ssh>:<link-github>"`
+
+Por ejemplo (tomado de la documentación oficial):
+
+`uv add "httpx @ git+https://github.com/encode/httpx"`
+
+Para **eliminar** una dependencia del proyecto, se utiliza el siguiente comando:
+
+`uv remove <dependencia>`
+
+De esta manera, se elimina la dependencia del entorno virtual y también de `pyproject.toml`.
 
 ---
 
-## Gestión de paquetes
+## Gestión de paquetes con `pip`
+
+> [!IMPORTANT]
+> Al usar `pip`, `uv` **NO** actualizará el archivo `pyproject.toml`.
 
 Para gestionar paquetes en `uv` también se utiliza **`pip`**, solo que se utiliza como un **sub comando** del comando `uv`.
 
@@ -108,7 +175,10 @@ Para gestionar paquetes en `uv` también se utiliza **`pip`**, solo que se utili
 1. [GitHub - Repositorio de "UV"](https://github.com/astral-sh/uv)
 2. [UV Docs - Using Python environments](https://docs.astral.sh/uv/pip/environments/)
 3. [UV Docs - Managing Packages](https://docs.astral.sh/uv/pip/packages/)
-4. [UV Docs - Working on projects](https://docs.astral.sh/uv/guides/projects/#creating-a-new-project)
+4. [UV Docs - Working on projects](https://docs.astral.sh/uv/guides/projects/)
+5. [Python Packaging - Writing your `pyproject.toml`](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/)
+6. [UV Docs - Managing dependencies](https://docs.astral.sh/uv/concepts/projects/dependencies/)
+7. [UV Docs - Migrating from pip to a uv project](https://docs.astral.sh/uv/guides/migration/pip-to-project/)
 
 ---
 
